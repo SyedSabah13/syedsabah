@@ -1,0 +1,1663 @@
+<!DOCTYPE html>
+<html lang="en" data-shift="day" class="booting">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Syed Sabah production line</title>
+<meta name="claude:search" content="A 3D portfolio set inside a realistic factory production line. Scrolling glides the camera from station to station: an entrance with a staff ID badge, an office, a CNC machine, an assembly bench, a quality check, a packing machine, an R&D corner, a photo wall and a shipping dock, each with a glass panel of projects, charts and contact details. Concrete floor, steel machines, safety yellow markings, with a day and night shift switch. Also called a 3D resume, interactive engineering portfolio or virtual factory tour.">
+<meta name="description" content="Syed Sabah Bin Mannan, final-year Industrial and Production Engineering student at AUST, Dhaka. A 3D production-line tour of his thesis, product and business projects, industrial attachment at BMTF, and photography.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Syed Sabah Bin Mannan: production line">
+<meta property="og:description" content="Final-year Industrial and Production Engineering student at AUST, Dhaka. Take the 3D production-line tour of his work.">
+<meta property="og:image" content="assets/img/portrait-square.jpg">
+<meta name="theme-color" content="#0b1f4b">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230b1f4b'/%3E%3Ctext x='32' y='42' font-family='Arial,sans-serif' font-size='27' font-weight='700' fill='%23fff' text-anchor='middle'%3ESS%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@600;700;800&family=Red+Hat+Text:wght@400;500;600;700&display=swap">
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
+<script>try{var t=localStorage.getItem('ss-shift');if(t==='night'||t==='day')document.documentElement.setAttribute('data-shift',t)}catch(e){}</script>
+<style>
+/* Day shift = light colours, night shift = dark colours, chosen with the shift switch (day by default). Glass panels float over the 3D factory. */
+:root{color-scheme:light;--bg:light-dark(#c5ccd5,#04060c);--ink:light-dark(#0d1730,#e9edf7);--mut:light-dark(#4b5873,#aab4cb);--line:light-dark(rgba(13,23,48,.15),rgba(255,255,255,.15));--card:light-dark(#fff,#0e1a3a);--chip:light-dark(rgba(13,23,48,.065),rgba(255,255,255,.08));--glass:light-dark(rgba(255,255,255,.82),rgba(9,16,36,.78));--glass-line:light-dark(rgba(255,255,255,.95),rgba(255,255,255,.14));--acc:light-dark(#d4105b,#ff5c93);--btn:#d4105b;--navy:#0b1f4b;--blue:light-dark(#257de0,#338ced);--orange:light-dark(#f47230,#e76624);--red:light-dark(#ec4647,#eb6263);--grid:light-dark(#e6e9f0,#22305a);--axis:light-dark(#aeb8cb,#43527c);--good:light-dark(#0a7d1e,#53c556);--bad:light-dark(#c62f30,#ff8a8b);--fd:"Red Hat Display",system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;--ft:"Red Hat Text",system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif}
+:root[data-shift=day]{color-scheme:light!important}:root[data-shift=night]{color-scheme:dark!important}
+*{box-sizing:border-box;min-width:0}html{background:var(--bg);scroll-snap-type:y proximity;scroll-padding-top:0}html.lock{overflow:hidden}
+body{margin:0;color:var(--ink);font:15.5px/1.55 var(--ft);overflow-x:clip;-webkit-font-smoothing:antialiased}
+h1,h2,h3{font-family:var(--fd);font-weight:700;line-height:1.1;letter-spacing:-.01em;margin:0 0 .45em;text-wrap:balance}h2{font-size:clamp(23px,2.3vw,30px)}h3{font-size:19px;line-height:1.2}
+p{margin:0 0 .9em}img,video,svg{display:block;max-width:100%}a{color:inherit;text-underline-offset:3px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:.5em;min-height:44px;padding:0 16px;border-radius:12px;border:1.5px solid transparent;background:none;color:inherit;font:600 15px/1.1 var(--ft);text-decoration:none;cursor:pointer}
+.btn.acc{background:var(--btn);color:#fff}.btn.acc:hover{background:#b30c4c}.btn.line{border-color:color-mix(in srgb,var(--ink) 30%,transparent);color:var(--ink)}.btn.line:hover{border-color:var(--acc)}.btn[aria-pressed=true]{background:var(--ink);color:var(--card);border-color:var(--ink)}
+.meta{font-size:14px;font-weight:600;color:var(--mut);margin-bottom:.45em}.note{color:var(--mut);font-size:13.5px}.small{font-size:14px;color:var(--mut)}.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.kpis{display:flex;flex-wrap:wrap;gap:10px 28px;list-style:none;padding:0;margin:4px 0 18px}.kpis li{display:grid;font-size:14px;color:var(--mut);line-height:1.35}.kpis b{font:700 clamp(23px,2.3vw,28px)/1.1 var(--fd);color:var(--acc)}
+:focus-visible{outline:3px solid var(--acc);outline-offset:3px;border-radius:6px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+.feature{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(22px,3.5vw,48px);padding:clamp(20px,3.4vw,44px);margin-top:28px}
+.feature h3{font-size:clamp(22px,2.4vw,30px)}
+.f-text p{max-width:60ch}
+.viz{position:relative}
+.vt{font:700 clamp(18px,1.7vw,21px)/1.25 var(--fd);margin:0 0 4px}.vs{color:var(--mut);font-size:14.5px;margin:0 0 12px}
+.note{color:var(--mut);font-size:14px;margin:10px 0 0}
+.tabs{display:flex;flex-wrap:wrap;gap:6px;padding:4px;border-radius:14px;background:var(--chip);margin-bottom:18px;width:max-content;max-width:100%}
+.tabs button{min-height:40px;padding:0 14px;border:0;border-radius:10px;background:none;color:var(--mut);font:600 15px/1 var(--ft);cursor:pointer}
+.tabs button[aria-selected=true]{background:var(--card);color:var(--ink);box-shadow:0 1px 4px rgba(0,0,0,.16)}
+.viz svg{width:100%;overflow:visible}.viz svg text{fill:var(--mut);font:13px var(--ft)}.viz svg .rl{fill:var(--ink);font-size:14px}.viz svg .vl{fill:var(--ink);font-weight:700;font-size:13.5px}.viz svg .dl{fill:var(--ink);font-weight:700}.viz svg .zl{fill:var(--ink);font-weight:600;font-size:12.5px;opacity:.75}.viz svg .ax{font-size:12.5px}
+.hit{cursor:pointer;outline:none}.hit:hover,.hit:focus-visible{fill:var(--grid)}
+.tip{position:absolute;left:0;top:0;z-index:5;max-width:270px;padding:10px 12px;border-radius:12px;background:light-dark(#0d1730,#e9edf7);color:light-dark(#fff,#0d1730);font-size:14px;line-height:1.4;pointer-events:none;box-shadow:0 8px 24px rgba(0,0,0,.25)}
+.tip b{display:block;margin-bottom:2px}
+.big{font:800 clamp(42px,5vw,58px)/1 var(--fd);color:var(--acc);margin:0 0 6px}
+.qc{display:grid;gap:6px}
+.qrow{display:grid;grid-template-columns:minmax(0,12em) minmax(0,1fr) 3.4em;gap:12px;align-items:center;padding:6px 8px;border-radius:8px;outline:none}
+.qrow:hover,.qrow:focus-visible{background:var(--grid)}
+.qn{font-size:14.5px;line-height:1.3}.qbar{height:18px}.qbar i{display:block;height:100%;min-width:2px;background:var(--blue);border-radius:0 4px 4px 0}
+.qv{font-weight:700;font-size:14px;text-align:right;font-variant-numeric:tabular-nums}
+details{margin-top:12px;font-size:14.5px}summary{cursor:pointer;color:var(--mut);font-weight:600;padding:6px 0}
+.tbl{overflow-x:auto}table{border-collapse:collapse;width:100%;margin-top:6px;font-size:14px}caption{text-align:left;color:var(--mut);padding-bottom:4px}th,td{text-align:left;padding:7px 10px;border-bottom:1px solid var(--line);vertical-align:top}th{font-weight:700}.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.ctl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px 24px;margin-bottom:10px}
+.sl{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:baseline;column-gap:8px}
+.sl label{font-weight:600;font-size:15px}.sl output{font-weight:700;font-variant-numeric:tabular-nums}
+.sl input{grid-column:1/-1;width:100%;height:44px;margin:0;accent-color:var(--btn);cursor:pointer}
+.be-out{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-bottom:10px}
+.be-out div{display:grid;align-content:start;padding:12px 14px;border-radius:14px;background:var(--chip)}
+.be-out span{font-size:14px;color:var(--mut)}.be-out b{font:800 clamp(22px,2.4vw,28px)/1.2 var(--fd)}.be-out small{font-size:13.5px;color:var(--mut);line-height:1.35}
+.be-out .good{color:var(--good)}.be-out .bad{color:var(--bad)}
+#be-chart{touch-action:pan-y;cursor:ew-resize}
+.lg{display:flex;flex-wrap:wrap;align-items:center;gap:8px 18px;font-size:14px;color:var(--mut);margin-top:6px}.lg span{display:inline-flex;align-items:center;gap:8px}
+.k{display:inline-block;width:18px;height:3px;border-radius:2px}.kb{background:var(--blue)}.ko{background:var(--orange)}
+.btn.sm{min-height:40px;padding:0 14px;font-size:14.5px;margin-left:auto}
+.pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(16px,2.4vw,28px);margin-top:28px}
+.card{display:flex;flex-direction:column;overflow:hidden}
+.pic{display:block;width:100%;padding:0;border:0;background:#0a1430;cursor:zoom-in;aspect-ratio:16/10;overflow:hidden}
+.pic img{width:100%;height:100%;object-fit:cover;transition:transform .5s}.pic:hover img{transform:scale(1.03)}.pic.poster img{object-position:50% 0}
+.cadgrid{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);grid-template-rows:repeat(3,minmax(0,1fr));gap:3px;aspect-ratio:16/10;background:var(--card)}
+.cg{position:relative;display:block;padding:0;border:0;overflow:hidden;background:#eef1f6;cursor:zoom-in;color:#fff}.cg.big{grid-row:1/-1}
+.cg img{width:100%;height:100%;object-fit:cover;transition:transform .5s}.cg:hover img{transform:scale(1.04)}.cg .cap{padding:22px 10px 8px;font-size:13px}
+.cb{display:flex;flex-direction:column;flex:1;padding:clamp(18px,2.6vw,30px)}.cb>.btn{margin-top:auto;align-self:start}
+.cbtns{display:flex;flex-wrap:wrap;gap:10px;margin-top:auto}
+.solo{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);margin-top:clamp(16px,2.4vw,28px)}
+.solo .pic{aspect-ratio:auto;height:100%;min-height:300px;max-height:460px}.solo .cb{justify-content:center}
+@media (max-width:760px){.solo{grid-template-columns:minmax(0,1fr)}.solo .pic{aspect-ratio:16/10;height:auto;min-height:0}}
+@media (max-width:980px){.feature{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:760px){.pair{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:540px){.ctl,.be-out{grid-template-columns:minmax(0,1fr)}.qrow{grid-template-columns:minmax(0,1fr) 3.4em;row-gap:4px}.qn{grid-column:1/-1}}
+.exp{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:clamp(24px,5vw,72px);align-items:end;margin-bottom:clamp(28px,4vw,48px)}
+.org{font-size:clamp(17px,1.5vw,19px);font-weight:600;margin:0}
+.ticks{list-style:none;padding:0;margin:0;display:grid;gap:14px}
+.ticks li{position:relative;padding-left:30px;font-size:clamp(16.5px,1.4vw,18px)}
+.ticks li::before{content:"";position:absolute;left:2px;top:.42em;width:13px;height:7px;border-left:2.5px solid var(--acc);border-bottom:2.5px solid var(--acc);transform:rotate(-45deg)}
+.mosaic{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-auto-rows:clamp(110px,13vw,170px);gap:10px;grid-auto-flow:dense}
+.m{position:relative;margin:0;padding:0;border:0;border-radius:14px;overflow:hidden;background:#0a1430;grid-row:span 2;color:#fff}
+.m.w{grid-column:span 2}
+.m img,.m video{width:100%;height:100%;object-fit:cover}
+button.m{cursor:zoom-in}.m img{transition:transform .5s}button.m:hover img{transform:scale(1.03)}
+.cap{position:absolute;left:0;right:0;bottom:0;padding:30px 12px 10px;font-size:13.5px;font-weight:600;color:#fff;text-align:left;line-height:1.3;background:linear-gradient(transparent,rgba(4,10,28,.85));pointer-events:none}
+.vb{position:absolute;top:8px;right:8px;width:44px;height:44px;border-radius:50%;border:0;background:rgba(4,10,28,.62);color:#fff;display:grid;place-items:center;cursor:pointer}
+.vb svg{width:18px;height:18px}.vb .pl,.vb[data-s=paused] .pa{display:none}.vb[data-s=paused] .pl{display:block}
+@media (max-width:860px){.exp{grid-template-columns:minmax(0,1fr);align-items:start}.mosaic{grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:clamp(110px,30vw,190px)}}
+/* sizes for the glass panels */
+.glass .ticks{gap:10px;margin:0 0 6px}.glass .ticks li{font-size:15px}.glass .vt{font-size:18px}.glass .viz{margin-top:6px}.glass .tabs{margin-bottom:12px}.glass .be-out b{font-size:22px}
+:root{--dlg:light-dark(#fff,#070f26)}
+
+</style>
+</head>
+<body>
+
+<style>
+#scene{position:fixed;inset:0;width:100%;height:100%;display:block;z-index:0;touch-action:pan-y}
+html.no3d body{background:radial-gradient(120% 80% at 50% 0,#1a3166,#06122f 70%)}html.no3d #scene{display:none}
+#loader{position:fixed;inset:0;z-index:20;display:grid;place-items:center;background:#05070d;color:#e9edf7;transition:opacity .8s ease}
+#loader.gone{opacity:0;pointer-events:none}
+.ld{width:min(360px,86vw)}.ld-t{font:800 24px/1.1 var(--fd);margin:0 0 14px}
+.ld-bar{height:6px;border-radius:6px;background:rgba(255,255,255,.12);overflow:hidden}.ld-bar i{display:block;height:100%;width:0;background:#ff5c93;transition:width .4s ease}
+#ld-step{margin:12px 0 18px;color:#aab4cb;font-size:14.5px}.ld-skip{color:#ff8fb5;font-size:14px;font-weight:600}
+#loader .ld-go{display:none;margin-top:14px}#loader.fail .ld-go{display:inline-flex}
+.hud{position:fixed;top:0;left:0;right:0;z-index:6;display:flex;align-items:center;gap:8px;padding:12px max(3vw,12px);pointer-events:none}
+.hud>*{pointer-events:auto}.hud .sp{flex:1}
+.chip{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 14px;border-radius:14px;background:var(--glass);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border:1px solid var(--glass-line);color:var(--ink);text-decoration:none;font-weight:700;font-size:14.5px;box-shadow:0 8px 24px rgba(4,10,30,.18)}
+.brand{font:800 18px/1 var(--fd)}button.chip{cursor:pointer}.chip.ib{width:44px;padding:0;justify-content:center}.chip svg{width:20px;height:20px}
+#shift-btn .sun,#shift-btn[data-mode=night] .moon{display:none}#shift-btn[data-mode=night] .sun{display:block}
+#sound-btn .on,#sound-btn[aria-pressed=true] .off{display:none}#sound-btn[aria-pressed=true] .on{display:block}
+.shift-lbl{font-size:13.5px}
+@media (max-width:560px){.shift-lbl,.simple-long{display:none}}
+.mm{position:fixed;left:50%;bottom:max(12px,env(safe-area-inset-bottom));transform:translateX(-50%);z-index:6;display:flex;align-items:center;gap:2px;padding:5px;border-radius:999px;background:var(--glass);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border:1px solid var(--glass-line);box-shadow:0 10px 30px rgba(4,10,30,.25)}
+.mm-track{position:absolute;left:24px;right:24px;top:50%;height:2px;margin-top:-1px;background:var(--line);pointer-events:none}.mm-fill{position:absolute;left:0;top:0;bottom:0;width:0;background:var(--acc)}
+.mm button{position:relative;display:grid;place-items:center;width:38px;height:38px;border-radius:50%;border:0;background:var(--glass);color:var(--mut);cursor:pointer}
+.mm button svg{width:19px;height:19px}.mm button[aria-current]{background:var(--btn);color:#fff}
+.mm .lbl{position:absolute;bottom:calc(100% + 12px);left:50%;transform:translateX(-50%);white-space:nowrap;padding:4px 9px;border-radius:8px;background:#0d1730;color:#fff;font-size:12.5px;font-weight:600;opacity:0;pointer-events:none;transition:opacity .15s}
+.mm button:hover .lbl,.mm button:focus-visible .lbl{opacity:1}
+@media (max-width:420px){.mm button{width:33px;height:33px}.mm button svg{width:17px;height:17px}}
+.hint{position:fixed;left:50%;bottom:76px;transform:translateX(-50%);z-index:5;margin:0;padding:7px 14px;border-radius:999px;background:rgba(13,23,48,.82);color:#fff;font-size:13.5px;font-weight:600;transition:opacity .5s;pointer-events:none}
+html.booting .hint,.hint.gone{opacity:0}
+.hs{position:fixed;left:0;top:0;z-index:4;display:flex;align-items:center;gap:8px;min-height:44px;padding:0 4px;border:0;background:none;color:#fff;cursor:pointer;transform:translate(-9999px,0);font:inherit}
+.hs i{position:relative;flex:none;width:16px;height:16px;border-radius:50%;background:var(--btn);box-shadow:0 0 0 4px rgba(212,16,91,.35)}
+.hs i::after{content:"";position:absolute;inset:-8px;border-radius:50%;border:2px solid rgba(255,92,147,.85);animation:pulse 1.8s ease-out infinite}
+.hs span{padding:6px 10px;border-radius:10px;background:rgba(13,23,48,.86);font-size:13.5px;font-weight:700;white-space:nowrap}.hs.fl{flex-direction:row-reverse}.hs.bare span{display:none}
+@keyframes pulse{from{transform:scale(.6);opacity:1}to{transform:scale(1.6);opacity:0}}
+.tip3d{position:fixed;left:0;top:0;z-index:7;max-width:240px;padding:6px 10px;border-radius:10px;background:rgba(13,23,48,.92);color:#fff;font-size:13.5px;font-weight:600;pointer-events:none}
+</style>
+<canvas id="scene" aria-hidden="true"></canvas>
+
+<div id="loader" role="status" aria-live="polite"><div class="ld"><p class="ld-t">Starting the line</p><div class="ld-bar"><i id="ld-bar"></i></div><p id="ld-step">Loading the 3D engine…</p><a class="ld-skip" href="simple.html">Open the simple version instead</a><br><button class="btn acc ld-go" type="button" id="ld-go">Continue without 3D</button></div></div>
+
+<header class="hud">
+<a class="chip brand" href="#entrance">Syed Sabah</a>
+<span class="sp"></span>
+<a class="chip" href="simple.html"><span class="simple-long">Simple version</span><span aria-hidden="true">↗</span><span class="sr">Simple version of this site</span></a>
+<button class="chip ib" id="sound-btn" type="button" aria-pressed="false" aria-label="Machine sound"><svg class="off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4zM22 9l-6 6M16 9l6 6"/></svg><svg class="on" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4zM15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13"/></svg></button>
+<button class="chip" id="shift-btn" type="button" aria-label="Switch to night shift"><svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 13.4A8.5 8.5 0 1 1 10.6 3.5a6.6 6.6 0 0 0 9.9 9.9z"/></svg><svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M4.6 4.6l1.6 1.6M17.8 17.8l1.6 1.6M2.5 12h2.2M19.3 12h2.2M4.6 19.4l1.6-1.6M17.8 6.2l1.6-1.6"/></svg><span class="shift-lbl" id="shift-lbl">Night shift</span></button>
+</header>
+
+<style>
+#tour{position:relative;z-index:1;pointer-events:none}
+.stop{position:relative;min-height:100vh;min-height:100svh;display:flex;align-items:center;padding:88px max(3vw,14px) 96px;pointer-events:none;scroll-snap-align:start}
+.stop.right{justify-content:flex-end}
+.glass{pointer-events:auto;position:relative;width:min(470px,100%);background:var(--glass);-webkit-backdrop-filter:blur(18px) saturate(1.3);backdrop-filter:blur(18px) saturate(1.3);border:1px solid var(--glass-line);border-radius:22px;padding:clamp(18px,2.2vw,28px);box-shadow:0 24px 60px rgba(4,10,30,.25)}
+.glass.wide{width:min(560px,100%)}
+.glass.duo{width:min(470px,100%)}.duo-top{margin-bottom:10px}.duo-c h2{font-size:clamp(23px,2.1vw,27px)}.duo-c .kpis{margin-bottom:12px}
+.duo-c+.duo-c{border-top:1px solid var(--line);margin-top:20px;padding-top:20px}.duo .thumbs{margin:2px 0 12px}
+.duo .row-btns .btn{min-height:42px;padding:0 15px;font-size:15px}.duo-note{margin:14px 0 0}
+@media (min-width:1180px){.glass.duo{width:min(740px,54vw)}.duo-g{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0}.duo-c{padding-right:26px}.duo-c+.duo-c{border-top:0;margin-top:0;padding:0 0 0 26px;border-left:1px solid var(--line)}@supports (grid-template-rows:subgrid){.duo-g{grid-template-rows:repeat(6,auto)}.duo-c{display:grid;grid-row:span 6;grid-template-rows:subgrid;align-content:start}.duo-c>*{align-self:start}}}
+.row-btns{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}
+.h3s{font-size:16px;margin:18px 0 8px}
+.badge{width:min(410px,100%);padding:0;overflow:hidden;border-radius:24px;transition:opacity .8s ease,transform .8s cubic-bezier(.2,.8,.2,1)}
+html.booting .badge{opacity:0;transform:translateY(16px) scale(.98)}
+.b-top{display:flex;justify-content:space-between;align-items:center;padding:12px 18px;background:var(--navy);color:#fff;font-weight:700;font-size:13.5px}
+.b-hole{width:46px;height:10px;border-radius:6px;background:rgba(255,255,255,.28)}
+.b-main{display:grid;grid-template-columns:96px minmax(0,1fr);gap:14px;align-items:center;padding:18px 18px 4px}
+.b-photo{width:96px;height:96px;border-radius:16px;object-fit:cover;object-position:50% 22%}
+.badge h1{font-size:clamp(23px,2.3vw,27px);margin:0 0 4px}.b-role{font-weight:600;margin:0;line-height:1.35}.b-uni{color:var(--mut);font-size:13.5px;margin:3px 0 0;line-height:1.35}
+.b-facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 14px;margin:12px 18px;padding:12px 0;border-block:1px dashed var(--line)}
+.b-facts div:last-child{grid-column:1/-1}.b-facts dt{font-size:12.5px;color:var(--mut)}.b-facts dd{margin:0;font-weight:700}
+.b-intro{margin:0 18px 14px}.b-cta{display:flex;flex-wrap:wrap;gap:10px;padding:0 18px 16px}
+.b-code{height:30px;margin:0 18px 16px;opacity:.7;background:repeating-linear-gradient(90deg,var(--ink) 0 2px,transparent 2px 4px,var(--ink) 4px 5px,transparent 5px 8px,var(--ink) 8px 11px,transparent 11px 13px,var(--ink) 13px 14px,transparent 14px 17px)}
+.tl{list-style:none;padding:0;margin:0;display:grid;gap:10px}
+.tl li{display:grid;grid-template-columns:5.2em minmax(0,1fr);gap:10px;align-items:baseline}
+.tl .yr{font-weight:700;color:var(--acc);font-size:13.5px}.tl b{display:block;line-height:1.3}.tl span{color:var(--mut);font-size:14px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;list-style:none;padding:0;margin:0 0 6px}
+.chips li{font-size:13.5px;padding:5px 10px;border-radius:9px;background:var(--chip);line-height:1.3}
+.org2{font-weight:600;margin:-4px 0 12px}
+.thumbs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin:4px 0 14px}
+.thumbs button{padding:0;border:0;border-radius:8px;overflow:hidden;aspect-ratio:1;background:#0a1430;cursor:zoom-in}
+.thumbs img{width:100%;height:100%;object-fit:cover}
+.mail{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin:4px 0 6px}.addr{font:700 clamp(18px,2vw,22px)/1.25 var(--fd);overflow-wrap:anywhere;width:100%}
+.status{min-height:1.4em;color:var(--good);margin:6px 0 10px;font-weight:600;font-size:14px}
+.links{list-style:none;padding:0;margin:0 0 12px;border-top:1px solid var(--line)}.links li{padding:10px 0;border-bottom:1px solid var(--line);color:var(--mut);font-size:14.5px}.links a{color:var(--ink);font-weight:700}
+.foot{font-size:13px;color:var(--mut);margin:12px 0 0}
+@media (max-width:760px){.hint{bottom:auto;top:calc(52svh - 46px)}.stop{display:block;min-height:100svh;padding:52svh 10px 92px}.glass,.glass.wide,.glass.duo,.badge{width:100%}html.no3d .stop{padding-top:88px}}
+</style>
+<main id="tour">
+
+<section class="stop" id="entrance" data-stop="0" aria-label="Entrance">
+<div class="glass badge" id="badge">
+<div class="b-top"><span>Line 01 · staff ID</span><span class="b-hole" aria-hidden="true"></span></div>
+<div class="b-main"><img class="b-photo" src="assets/img/portrait-square.jpg" width="600" height="600" alt="Portrait of Syed Sabah Bin Mannan"><div><h1>Syed Sabah Bin Mannan</h1><p class="b-role">Final-year Industrial &amp; Production Engineering student</p><p class="b-uni">Ahsanullah University of Science and Technology (AUST), Dhaka</p></div></div>
+<dl class="b-facts"><div><dt>CGPA</dt><dd>3.45 / 4.00</dd></div><div><dt>Graduating</dt><dd>2027</dd></div><div><dt>Looking for</dt><dd>Entry-level production and supply chain roles</dd></div></dl>
+<!-- Intro: replace this paragraph with Syed's own words when he sends them. -->
+<p class="b-intro">Welcome to my production line. Scroll to walk through my work, one station at a time.</p>
+<div class="b-cta"><a class="btn acc" href="assets/Syed_Sabah_Bin_Mannan_CV.pdf" target="_blank" rel="noopener">Download CV</a><a class="btn line" href="simple.html">Simple version</a></div>
+<div class="b-code" aria-hidden="true"></div>
+</div>
+</section>
+
+<section class="stop right" id="office" data-stop="1" aria-label="Office">
+<div class="glass">
+<p class="meta">The office</p>
+<h2>Education, awards and skills</h2>
+<ol class="tl">
+<li><span class="yr">2023–27</span><div><b>BSc in Industrial &amp; Production Engineering</b><span>AUST, Dhaka · CGPA 3.45 / 4.00 · coursework in Operations Research, Statistics, Quality Management</span></div></li>
+<li><span class="yr">2022</span><div><b>A Levels: 2 As, 1 B</b><span>Maple Leaf International School, Dhaka</span></div></li>
+<li><span class="yr">2019</span><div><b>O Levels: 7 A*s</b><span>Maple Leaf International School, Dhaka</span></div></li>
+</ol>
+<h3 class="h3s">Awards on the wall</h3>
+<ol class="tl">
+<li><span class="yr">2022</span><div><b>AHZ Associates Student Achievement Award</b><span>For 2 As in A Levels</span></div></li>
+<li><span class="yr">2020</span><div><b>The Daily Star O &amp; A Level Award</b><span>For 7 A*s in O Levels</span></div></li>
+<li><span class="yr">2020</span><div><b>Pearson Edexcel High Achievers' Award</b><span>For 7 A*s</span></div></li>
+</ol>
+<h3 class="h3s">Skills on the pegboard</h3>
+<ul class="chips"><li>Production planning and control</li><li>Inventory: EOQ, reorder point, safety stock</li><li>Supply chain management</li><li>Statistical quality control</li><li>Acceptance sampling</li><li>ERP (basic)</li><li>MS Excel</li><li>Python</li><li>MATLAB</li><li>pc/MRP</li><li>SolidWorks (basic)</li><li>AutoCAD (basic)</li></ul>
+<p class="small" style="margin-top:12px">Languages: Bangla (native), English (fluent), German (elementary). At school: photographer for the MLIS Photography Club (covered 7 events) and member of the MLIS Student Council (organised 2 events).</p>
+</div>
+</section>
+
+<section class="stop" id="cnc" data-stop="2" aria-label="CNC station">
+<div class="glass">
+<p class="meta">CNC station · industrial attachment · 2026</p>
+<h2>Industrial Attachment Trainee</h2>
+<p class="org2">Bangladesh Machine Tools Factory Ltd (BMTF), Gazipur</p>
+<ul class="ticks">
+<li>Learned 5-axis CNC milling in Mastercam for airport trolley wheel hubs.</li>
+<li>Trained in turning, milling, casting, forging and galvanising.</li>
+<li>Compiled a shop-floor hazard report with safety improvements.</li>
+</ul>
+<p class="note" style="margin-top:14px">The machine here is cutting a wheel hub, the kind of part I learned to mill at BMTF.</p>
+<button class="btn acc" type="button" data-open="cs-bmtf">Photos and clips from BMTF</button>
+</div>
+</section>
+
+<section class="stop right" id="cad" data-stop="3" aria-label="CAD designs">
+<div class="glass duo">
+<p class="meta duo-top">CAD bay · two SolidWorks designs</p>
+<div class="duo-g">
+<article class="duo-c" aria-labelledby="cad-brick">
+<p class="meta">Product design · team of 3 · 2025</p>
+<h2 id="cad-brick">Brick Clamper</h2>
+<p>Seven in ten construction workers we surveyed in Dhaka carried bricks on their heads. We designed a hand-held lever clamp in SolidWorks, checked its parts under load, chose the materials, costed it and found its break-even point.</p>
+<ul class="kpis"><li><b>27%</b>unit margin</li><li><b>9,870</b>units to break even</li></ul>
+<div class="thumbs" aria-label="Brick Clamper pictures">
+<button type="button" data-lb="brick" data-i="0" aria-label="SolidWorks assembly"><img src="assets/img/brick-cad-assembly-sq.jpg" width="474" height="475" loading="lazy" alt="SolidWorks assembly of the Brick Clamper"></button>
+<button type="button" data-lb="brick" data-i="7" aria-label="Load study of the main lever"><img src="assets/img/brick-fea-lever-card.jpg" width="640" height="347" loading="lazy" alt="Load study of the main lever"></button>
+<button type="button" data-lb="brick" data-i="8" aria-label="Load study of the adjustable jaw"><img src="assets/img/brick-fea-jaw-card.jpg" width="640" height="346" loading="lazy" alt="Load study of the adjustable jaw"></button>
+<button type="button" data-lb="brick" data-i="6" aria-label="3D-printed model"><img src="assets/img/brick-3d-print.jpg" width="1000" height="750" loading="lazy" alt="3D-printed model of the Brick Clamper"></button>
+</div>
+<div class="row-btns"><button class="btn line" type="button" id="explode-btn" aria-pressed="false">Explode view</button><button class="btn line" type="button" data-3d="brick">Turn in 3D</button><button class="btn acc" type="button" data-open="cs-brick">Read the case study</button></div>
+</article>
+<article class="duo-c" aria-labelledby="cad-jet">
+<p class="meta">SolidWorks · group project · 2025</p>
+<h2 id="cad-jet">F-22 Raptor</h2>
+<p>My first group project in SolidWorks. With my teammates I modelled an F-22 Raptor from blueprint views as separate parts, mirrored the paired ones, assembled all ten and gave the jet a grey camouflage finish.</p>
+<ul class="kpis"><li><b>10</b>parts in one assembly</li><li><b>3</b>mirrored pairs</li></ul>
+<div class="thumbs" aria-label="F-22 Raptor pictures">
+<button type="button" data-lb="jet" data-i="0" data-full="assets/img/jet-3q.jpg" data-cap="F-22 Raptor assembly, from our SolidWorks file" aria-label="F-22 assembly"><img src="assets/img/jet-3q-sq.jpg" width="900" height="900" loading="lazy" alt="SolidWorks model of an F-22 Raptor in grey camouflage"></button>
+<button type="button" data-lb="jet" data-i="1" data-full="assets/img/jet-top.jpg" data-cap="Top view" aria-label="Top view"><img src="assets/img/jet-top-card.jpg" width="640" height="346" loading="lazy" alt="Top view of the F-22 model"></button>
+<button type="button" data-lb="jet" data-i="2" data-full="assets/img/jet-exploded.jpg" data-cap="The 10 parts pulled apart: nose cone, cockpit, fuselage, exhaust, two wings, two tailplanes and two tail fins" aria-label="Exploded view"><img src="assets/img/jet-exploded-card.jpg" width="640" height="346" loading="lazy" alt="Exploded view of the 10 parts of the F-22 model"></button>
+<button type="button" data-lb="jet" data-i="4" data-full="assets/img/jet-sw-preview.jpg" data-cap="The preview SolidWorks saved inside our assembly file" aria-label="SolidWorks preview"><img src="assets/img/jet-sw-card.jpg" width="640" height="346" loading="lazy" alt="The preview image SolidWorks saved for the F-22 assembly"></button>
+<span hidden data-lb="jet" data-i="3" data-full="assets/img/jet-rear.jpg" data-cap="Rear view: the canted tail fins and the engine exhaust"></span>
+</div>
+<div class="row-btns"><button class="btn line" type="button" id="explode-jet" aria-pressed="false">Explode view</button><button class="btn line" type="button" data-3d="jet">Turn in 3D</button></div>
+</article>
+</div>
+<p class="note duo-note">Drag either model on the bench to turn it.</p>
+</div>
+</section>
+
+<section class="stop" id="quality" data-stop="4" aria-label="Quality check">
+<div class="glass wide" id="thesis">
+<p class="meta">Quality check · final-year thesis · group of 3 · 2026–2027 · in progress</p>
+<h2>Explainable ML analysis of weather and holiday effects on Bangladesh's electricity load</h2>
+<p>Like parts on this line, every hour of our data went through a quality check before any modelling: 57,695 hours of national grid load, joined with eight weather variables and the holiday calendar.</p>
+<ul class="kpis"><li><b>57,695</b>hours of data</li><li><b>8</b>weather variables</li><li><b>7</b>models to compare</li></ul>
+<div class="viz"><div class="tabs" role="tablist" aria-label="Thesis charts">
+<button type="button" role="tab" id="tab-corr" aria-selected="true" aria-controls="p-corr">What moves with load</button>
+<button type="button" role="tab" id="tab-qc" aria-selected="false" aria-controls="p-qc" tabindex="-1">Data check</button>
+</div>
+<div role="tabpanel" id="p-corr" aria-labelledby="tab-corr">
+<p class="vt">Hours that feel hotter carry more load</p>
+<p class="vs">Correlation of each weather variable with hourly load, Jan 2020 to Jul 2026 (57,695 hours)</p>
+<svg id="corr" role="group" aria-label="Bar chart: correlation of each weather variable with load"></svg>
+<p class="note">Near 0 means no straight-line link, not no effect. The models will test effects that depend on the hour, the season or the heat.</p>
+<details><summary>Show as a table</summary><div class="tbl"><table><thead><tr><th>Weather variable</th><th class="n">Correlation with load (r)</th></tr></thead><tbody>
+<tr><td>Apparent temperature</td><td class="n">0.63</td></tr><tr><td>Temperature</td><td class="n">0.59</td></tr><tr><td>Dew point</td><td class="n">0.59</td></tr><tr><td>Wind speed</td><td class="n">0.14</td></tr><tr><td>Rain</td><td class="n">0.01</td></tr><tr><td>Relative humidity</td><td class="n">−0.01</td></tr><tr><td>Sunshine</td><td class="n">−0.05</td></tr><tr><td>Surface pressure</td><td class="n">−0.55</td></tr>
+</tbody></table></div></details>
+</div>
+<div role="tabpanel" id="p-qc" aria-labelledby="tab-qc" hidden>
+<p class="big">89.5%</p>
+<p class="vt">of hours passed every outlier check</p>
+<p class="vs">51,609 of 57,695 hours. The other 6,086 are shown below, grouped by how many of the four methods flagged them.</p>
+<div class="qc" id="qc"></div>
+<p class="note">Most strong anomalies (81%) fell in February to May, the hot, dry season: real extremes rather than errors. Values were flagged, not deleted.</p>
+<details><summary>Show as a table</summary><div class="tbl"><table><thead><tr><th>Status</th><th class="n">Hours</th><th class="n">Share</th><th>Rule</th></tr></thead><tbody>
+<tr><td>Normal</td><td class="n">51,609</td><td class="n">89.5%</td><td>Not flagged by any method or by the extra check</td></tr>
+<tr><td>Statistically unusual</td><td class="n">2,260</td><td class="n">3.9%</td><td>Flagged by one method other than Isolation Forest, or only by the hour-and-month check</td></tr>
+<tr><td>Needs investigation</td><td class="n">1,452</td><td class="n">2.5%</td><td>Flagged by two methods</td></tr>
+<tr><td>Strong anomaly</td><td class="n">1,099</td><td class="n">1.9%</td><td>Flagged by three or four methods</td></tr>
+<tr><td>Multivariate anomaly</td><td class="n">1,056</td><td class="n">1.8%</td><td>Flagged only by Isolation Forest</td></tr>
+<tr><td>Event-associated anomaly</td><td class="n">128</td><td class="n">0.2%</td><td>Flagged by Isolation Forest during a cyclone, the grid failure or Eid</td></tr>
+<tr><td>Missing load</td><td class="n">91</td><td class="n">0.2%</td><td>No load value</td></tr>
+</tbody></table></div></details>
+</div>
+<div class="tip" id="tip" role="tooltip" hidden></div></div>
+<div class="row-btns" style="margin-top:14px"><button class="btn acc" type="button" data-open="cs-thesis">Read the case study</button></div>
+</div>
+</section>
+
+<section class="stop right" id="packing" data-stop="5" aria-label="Packing station">
+<div class="glass wide">
+<p class="meta">Packing · business plan · team of 4 · 2026</p>
+<h2>Shuddho Shutki: lab-tested, machine-dried fish</h2>
+<p>Most shutki is dried in the open air and sprayed to keep insects away. Our plan dries fish in a mechanical dryer, checks the moisture, vacuum-packs it and links every pack to its batch lab report by QR code.</p>
+<ul class="flow sm" aria-label="How the plan works, step by step"><li>Buy at the landing centre</li><li>Wash and sort</li><li>Brine dip</li><li>Mechanical dryer</li><li>Moisture check</li><li>UV pass</li><li>Vacuum pack and QR label</li><li>Lab test and dispatch</li></ul>
+<ul class="kpis"><li><b>1,217 kg</b>a month to break even</li><li><b>49%</b>of plant capacity</li><li><b>Month 7</b>first month above break-even</li></ul>
+<div class="viz be"><p class="vt">Try it: where does the plan break even?</p>
+<p class="vs">Move the sliders, or drag across the chart</p>
+<div class="ctl">
+<div class="sl"><label for="be-kg">Monthly sales</label><output id="be-kg-o" for="be-kg" aria-live="off">1,500 kg</output><input type="range" id="be-kg" min="0" max="2500" step="50" value="1500"></div>
+<div class="sl"><label for="be-fish">Fresh fish price</label><output id="be-fish-o" for="be-fish" aria-live="off">Tk 130/kg</output><input type="range" id="be-fish" min="100" max="180" step="5" value="130"></div>
+</div>
+<div class="be-out">
+<div><span>Break-even</span><b id="be-bep">1,217 kg</b><small id="be-bep-s">49% of capacity</small></div>
+<div><span id="be-pl-l">Profit at 1,500 kg</span><b id="be-pl" class="good">+Tk 0.65 lakh</b><small id="be-pl-s">a month</small></div>
+</div>
+<svg id="be-chart" role="img" aria-label="Break-even chart: revenue and total cost against monthly sales"></svg>
+<div class="lg"><span><i class="k kb"></i>Revenue</span><span><i class="k ko"></i>Total cost</span><button class="btn line sm" type="button" id="be-reset">Reset to plan</button></div>
+<p class="note">Plan figures: price Tk 970/kg, fixed cost Tk 2.8 lakh a month, 4.2 kg of fresh fish per kg dried, capacity 2,500 kg a month. 1 lakh = 100,000.</p>
+<p class="sr" id="be-sum" aria-live="polite"></p>
+<details><summary>Show the numbers</summary><div class="tbl"><table id="be-tbl"></table></div></details></div>
+<p class="note" style="margin-top:10px">The lever and gauge on the packing console in the factory move with these sliders.</p>
+<div class="row-btns"><button class="btn acc" type="button" data-open="cs-shutki">Read the case study</button></div>
+</div>
+</section>
+
+<section class="stop" id="rnd" data-stop="6" aria-label="R&amp;D corner">
+<div class="glass">
+<p class="meta">R&amp;D corner · poster · team of 3 · IPE Carnivesta, AUST</p>
+<h2>RootToFruit: IoT smart farming</h2>
+<p>Soil-moisture, temperature and humidity sensors on an ESP8266 or ESP32 board send readings to the cloud. A web dashboard shows them live and runs irrigation automatically or by remote control.</p>
+<p>I presented the team's poster on my own at IPE Carnivesta.</p>
+<button class="btn acc" type="button" data-lb="poster" data-i="0" data-full="assets/img/poster-roottofruit.jpg" data-cap="RootToFruit poster, IPE Carnivesta, AUST">View the poster</button>
+</div>
+</section>
+
+<section class="stop right" id="photos" data-stop="7" aria-label="Photo wall">
+<div class="glass">
+<p class="meta">Photo wall · photography</p>
+<h2>Through my lens</h2>
+<p>I take my camera wherever I travel, from the Himalayas in Nepal to the rivers, markets and beaches of Bangladesh. Tap a frame on the wall, or a photo below, to see it full size.</p>
+<div class="thumbs">
+<button type="button" data-lb="photos" data-i="0" data-full="assets/img/photo-himalayas-nepal-2023.jpg" data-cap="Himalayas, Nepal · 2023"><img src="assets/img/photo-himalayas-nepal-2023-sm.jpg" width="760" height="507" loading="lazy" alt="Snow-capped Himalayan peaks glowing pink at dusk"></button>
+<button type="button" data-lb="photos" data-i="1" data-full="assets/img/photo-jaflong-2026.jpg" data-cap="Jaflong · 2026"><img src="assets/img/photo-jaflong-2026-sm.jpg" width="570" height="760" loading="lazy" alt="Silhouette of a boatman holding a bamboo pole at sunset"></button>
+<button type="button" data-lb="photos" data-i="2" data-full="assets/img/photo-pashupatinath-nepal-2023.jpg" data-cap="Pashupatinath, Nepal · 2023"><img src="assets/img/photo-pashupatinath-nepal-2023-sm.jpg" width="760" height="570" loading="lazy" alt="Old brick and stone shrines under tall trees at Pashupatinath"></button>
+<button type="button" data-lb="photos" data-i="3" data-full="assets/img/photo-coxs-bazar-2023.jpg" data-cap="Cox's Bazar · 2023"><img src="assets/img/photo-coxs-bazar-2023-sm.jpg" width="760" height="507" loading="lazy" alt="Three boys running into the sea"></button>
+<button type="button" data-lb="photos" data-i="4" data-full="assets/img/photo-habiganj-2026.jpg" data-cap="Habiganj · 2026"><img src="assets/img/photo-habiganj-2026-sm.jpg" width="524" height="760" loading="lazy" alt="A bird of prey on a bare tree against a blue sky"></button>
+<button type="button" data-lb="photos" data-i="5" data-full="assets/img/photo-sundarbans-2024.jpg" data-cap="Sundarbans · 2024"><img src="assets/img/photo-sundarbans-2024-sm.jpg" width="760" height="570" loading="lazy" alt="Orange sun over a misty field with people walking"></button>
+<button type="button" data-lb="photos" data-i="6" data-full="assets/img/photo-barishal-2022.jpg" data-cap="Barishal · 2022"><img src="assets/img/photo-barishal-2022-sm.jpg" width="760" height="506" loading="lazy" alt="Wooden boats loaded with produce on a canal beside tin-roofed shops"></button>
+<button type="button" data-lb="photos" data-i="7" data-full="assets/img/photo-kuakata-2022.jpg" data-cap="Kuakata · 2022"><img src="assets/img/photo-kuakata-2022-sm.jpg" width="760" height="507" loading="lazy" alt="Red sun low over rolling waves under dark clouds"></button>
+</div>
+</div>
+</section>
+
+<section class="stop" id="dock" data-stop="8" aria-label="Shipping dock">
+<div class="glass">
+<p class="meta">Shipping dock · contact</p>
+<h2>Get in touch</h2>
+<p>I'm looking for an entry-level role in production planning or supply chain. Email is the quickest way to reach me.</p>
+<div class="mail"><span class="addr" id="email">syed.sabah.1301@gmail.com</span><button class="btn acc" type="button" id="copy">Copy email</button><a class="btn line" href="mailto:syed.sabah.1301@gmail.com">Write an email</a></div>
+<p class="status" id="copied" role="status"></p>
+<ul class="links">
+<li><a href="https://www.linkedin.com/in/SyedSabah" target="_blank" rel="noopener">LinkedIn</a> · linkedin.com/in/SyedSabah</li>
+<li><a id="cv-link" href="assets/Syed_Sabah_Bin_Mannan_CV.pdf" target="_blank" rel="noopener">Download my CV</a> · PDF, one page</li>
+<li>Based in Dhaka, Bangladesh · references available on request</li>
+<li><a href="simple.html">Simple version of this site</a> · no 3D, quick to load</li>
+</ul>
+<p class="foot">© 2026 Syed Sabah Bin Mannan · Last updated December 2026</p>
+</div>
+</section>
+</main>
+
+<nav class="mm" id="mm" aria-label="Stations on the line"><span class="mm-track"><span class="mm-fill" id="mm-fill"></span></span></nav>
+<p class="hint" id="hint">Scroll to start the tour</p>
+<div id="hotspots" aria-hidden="true"></div>
+<div class="tip3d" id="tip3d" hidden></div>
+
+<style>
+dialog.cs{width:min(940px,calc(100vw - 24px));max-height:calc(100dvh - 24px);padding:0;border:0;border-radius:20px;background:var(--bg);color:var(--ink);overflow:auto;overscroll-behavior:contain;box-shadow:0 30px 80px rgba(0,0,0,.4)}
+dialog::backdrop{background:rgba(3,8,24,.75)}
+.cs-h{position:sticky;top:0;z-index:2;display:flex;align-items:center;gap:16px;padding:16px clamp(18px,4vw,40px);background:var(--bg);border-bottom:1px solid var(--line)}
+.cs-h h2{flex:1;font-size:clamp(22px,3vw,30px);margin:0}
+.x{flex:none;display:grid;place-items:center;width:44px;height:44px;border-radius:12px;border:1px solid var(--line);background:none;color:var(--ink);cursor:pointer}.x svg{width:20px;height:20px}
+.cs-b{padding:clamp(18px,4vw,40px)}
+.cs-b h3{font-size:20px;margin:32px 0 10px}
+.cs-b p,.cs-b li{max-width:72ch}
+.cs-b ol,.cs-b ul{padding-left:1.25em}.cs-b li{margin-bottom:6px}
+.flow{display:flex;flex-wrap:wrap;gap:8px;list-style:none;padding:0!important;margin:0}
+.flow li{margin:0;padding:8px 12px;border-radius:10px;background:var(--chip);font-size:15px;font-weight:600}
+.flow li:not(:last-child)::after{content:"→";margin-left:10px;color:var(--mut);font-weight:400}
+.flow li.me{background:var(--btn);color:#fff}.flow li.me::after{color:#fff}
+.flow.sm{margin:4px 0 10px}.flow.sm li{font-size:14px;padding:6px 10px}
+.figs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:8px}
+.figs button{padding:0;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:#fff;cursor:zoom-in;text-align:left;color:#0d1730}
+.figs img{width:100%;height:auto;aspect-ratio:4/3;object-fit:contain;background:#fff}.figs span{display:block;padding:8px 10px;font-size:13.5px;font-weight:600;line-height:1.35}
+.cad4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-auto-rows:clamp(100px,12vw,150px);gap:10px;margin-top:8px}
+.cad4 button{position:relative;padding:0;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:#eef1f6;cursor:zoom-in}
+.cad4 .c2{grid-column:span 2;grid-row:span 2}
+.cad4 img{width:100%;height:100%;object-fit:cover}
+.cad4 span{position:absolute;left:8px;bottom:8px;padding:3px 8px;border-radius:7px;background:rgba(13,23,48,.84);color:#fff;font-size:12.5px;font-weight:600}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px;list-style:none;padding:0!important;margin:0}
+.stats li{margin:0;padding:14px 16px;border-radius:14px;background:var(--chip);display:grid;font-size:14px;color:var(--mut);line-height:1.35}
+.stats b{font:800 24px/1.15 var(--fd);color:var(--ink)}
+.bars{display:grid;gap:8px}
+.br{display:grid;grid-template-columns:minmax(0,12em) minmax(0,1fr) 4.4em;gap:10px;align-items:center;font-size:14.5px}
+.br small{color:var(--mut)}.br i{display:block;height:16px;background:var(--blue);border-radius:0 4px 4px 0}.br b{text-align:right;font-variant-numeric:tabular-nums}
+.ramp{position:relative;display:grid;grid-template-columns:repeat(12,minmax(0,1fr));grid-template-rows:minmax(0,1fr);gap:4px;align-items:end;height:170px;margin-top:30px;border-bottom:1px solid var(--axis)}
+.ramp i{position:relative;display:block;background:var(--blue);border-radius:4px 4px 0 0}
+.ramp i span{position:absolute;bottom:100%;left:50%;transform:translateX(-50%);padding-bottom:3px;font-size:12.5px;font-weight:700;font-style:normal;white-space:nowrap}
+.ramp .ref{position:absolute;left:0;right:0;border-top:1.5px dashed var(--mut)}
+.ramp .ref span{position:absolute;left:0;bottom:3px;font-size:12.5px;color:var(--mut);background:var(--bg);padding-right:6px}
+.months{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:4px;font-size:12.5px;color:var(--mut);text-align:center;margin-top:6px}
+.split{display:flex;gap:2px;height:22px;border-radius:6px;overflow:hidden;margin-top:6px}
+.splitk{list-style:none;padding:0!important;margin:10px 0 0;display:grid;gap:4px;font-size:14.5px}
+.splitk li{margin:0}.splitk i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:8px;vertical-align:-1px}
+.mepart{margin-top:30px;padding:16px 18px;border-radius:14px;border:1.5px solid var(--acc)}
+.mepart p{margin:0}
+@media (max-width:640px){dialog.cs{width:100vw;max-width:100vw;height:100dvh;max-height:100dvh;border-radius:0}.figs{grid-template-columns:minmax(0,1fr)}.cad4{grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:120px}.br{grid-template-columns:minmax(0,1fr) 4.4em;row-gap:2px}.br span{grid-column:1/-1}.ramp i span{font-size:11px}}
+</style>
+
+<dialog class="cs" id="cs-thesis" aria-labelledby="cs-thesis-t">
+<div class="cs-h"><h2 id="cs-thesis-t">Weather, holidays and Bangladesh's electricity load</h2><button class="x" type="button" data-close aria-label="Close case study"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
+<div class="cs-b">
+<p class="meta">Final-year thesis · group of 3 · AUST · 2026–2027 · results due in 2027</p>
+<p class="lead">Bangladesh's national power plan sets its peak demand from GDP growth and a load factor, not from weather. Our thesis measures how much weather and holidays move the hourly load, using six and a half years of real grid data.</p>
+<h3>Three research questions</h3>
+<ol>
+<li>How do holidays and weather affect the hourly load in Bangladesh?</li>
+<li>How is the daily load curve shifting from an evening peak to a daytime peak?</li>
+<li>How much can weather alone change the yearly peak load?</li>
+</ol>
+<h3>The data</h3>
+<p>One row for every hour from 1 January 2020 to 31 July 2026: 57,695 hours. The load is the generation served by the national grid, scraped from PGCB's hourly records. Weather comes from the Open-Meteo API for one grid point (24°N, 90°E): temperature, humidity, dew point, apparent temperature, rain, air pressure, wind speed and sunshine. Flags mark weekends, Ramadan and Eid, three cyclones and the October 2022 grid failure.</p>
+<div class="split" role="img" aria-label="Data split by time: training 35,063 hours, validation 8,784 hours, test 13,848 hours"><div style="flex:35063;background:#1757ac"></div><div style="flex:8784;background:#338ced"></div><div style="flex:13848;background:#84b9f3"></div></div>
+<ul class="splitk"><li><i style="background:#1757ac"></i><b>Training:</b> 2020 to 2023, 35,063 hours</li><li><i style="background:#338ced"></i><b>Validation:</b> 2024, 8,784 hours</li><li><i style="background:#84b9f3"></i><b>Test:</b> January 2025 to July 2026, 13,848 hours</li></ul>
+<p class="note">Split by time, not at random, so every test uses later data than the model was trained on.</p>
+<h3>Checking the data first</h3>
+<p>Before any modelling, every hour was screened with four outlier methods: IQR fences, the modified z-score, Isolation Forest and Mahalanobis distance. 4,960 hours (8.6%) were flagged by at least one method and only 372 by all four. Most flags were real but rare weather, such as cold winter nights, the April 2024 heatwave and Cyclone Remal, so values were flagged rather than deleted. During the three cyclones, 64% of hours were flagged, against 8% of other hours.</p>
+<h3>The models</h3>
+<ul class="flow"><li>Naive: same hour last week</li><li>Linear regression</li><li>Ridge regression</li><li>Random Forest</li><li>XGBoost</li><li>LightGBM</li><li>LSTM: reads the past 72 hours</li><li>Ensemble of the best two or three</li></ul>
+<p style="margin-top:12px">All models get the same inputs so they can be compared fairly, on MAPE, MAE, R² and peak-hour error. The best ones are explained with SHAP, which shows how much each input moves the forecast.</p>
+<h3>What it will give planners</h3>
+<ul>
+<li>Hour-by-hour load adjustments for Eid, Ramadan and other holidays.</li>
+<li>The temperature at which cooling load starts, and how heat builds up over several days.</li>
+<li>How fast daytime load is catching up with the evening peak.</li>
+<li>The yearly peak in a normal year and in a hot year, compared with the national plan (IEPMP 2023).</li>
+</ul>
+<p class="note" style="margin-top:24px">Results are not in yet; this page will be updated when the thesis is finished.</p>
+</div>
+</dialog>
+
+<dialog class="cs" id="cs-shutki" aria-labelledby="cs-shutki-t">
+<div class="cs-h"><h2 id="cs-shutki-t">Shuddho Shutki business plan</h2><button class="x" type="button" data-close aria-label="Close case study"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
+<div class="cs-b">
+<p class="meta">Business plan · team of 4 · course project, 2026</p>
+<p class="lead">"The shutki you can serve without worrying." Our plan makes dried fish safe to trust again by controlling the drying step itself, instead of buying sun-dried fish and repacking it.</p>
+<h3>Why it can work</h3>
+<p>Drying is the step that decides whether shutki is safe, and no branded seller controls it today: they buy sun-dried fish and repack it. By owning the dryer, the moisture check and batch lab testing, the plan can prove the "no pesticide" claim on every pack.</p>
+<h3>Who buys it</h3>
+<p>First, city households in Dhaka and Chattogram who love shutki but stopped buying it, through supermarkets and online grocery. From year 2, Bangladeshis abroad through licensed exporters, and Bengali restaurants that need steady quality.</p>
+<h3>Unit economics</h3>
+<ul class="stats"><li><b>Tk 970</b>blended price per kg</li><li><b>Tk 740</b>variable cost per kg</li><li><b>Tk 230</b>left per kg for fixed costs</li><li><b>Tk 2.8 lakh</b>fixed cost a month</li><li><b>2,500 kg</b>capacity a month</li></ul>
+<h3>Year 1: sales pass break-even in month 7</h3>
+<div class="ramp" id="ramp" role="img" aria-label="Planned monthly sales in year 1, rising from 0 to 2,500 kg, crossing the 1,217 kg break-even line in month 7"></div>
+<div class="months" aria-hidden="true"><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span><span>9</span><span>10</span><span>11</span><span>12</span></div>
+<p class="note">Planned kg sold in each month of year 1.</p>
+<h3>Three-year projection</h3>
+<div class="tbl"><table><thead><tr><th></th><th class="n">Year 1</th><th class="n">Year 2</th><th class="n">Year 3</th></tr></thead><tbody>
+<tr><td>Volume (kg)</td><td class="n">15,100</td><td class="n">26,000</td><td class="n">42,000</td></tr>
+<tr><td>Revenue (Tk lakh)</td><td class="n">146.5</td><td class="n">267.8</td><td class="n">470.4</td></tr>
+<tr><td>Net profit (Tk lakh)</td><td class="n">−3.2</td><td class="n">18.8</td><td class="n">64.5</td></tr>
+</tbody></table></div>
+<p style="margin-top:14px">The plant needs Tk 40 lakh to start: an SME bank loan of Tk 18 lakh at 9%, Tk 16 lakh from the founders and a Tk 6 lakh grant. The plan pays this back in about 27 months.</p>
+</div>
+</dialog>
+
+<dialog class="cs" id="cs-brick" aria-labelledby="cs-brick-t">
+<div class="cs-h"><h2 id="cs-brick-t">Brick Clamper</h2><button class="x" type="button" data-close aria-label="Close case study"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
+<div class="cs-b">
+<p class="meta">Product Design &amp; Development course · team of 3 · 2025</p>
+<p class="lead">On Dhaka building sites, most bricks still travel on workers' heads. We designed a hand-held lever clamp to carry them, and took it from a site survey to a costed, 3D-printed design.</p>
+<h3>What the survey showed</h3>
+<ul>
+<li>70% of the workers we asked carried bricks on their heads.</li>
+<li>45% carried 7 to 10 bricks at a time, mostly over 10 to 50 metres.</li>
+<li>We interviewed workers and employers on sites in Eskaton, Banglamotor, Mouchak and Mogbazar.</li>
+</ul>
+<h3>How we designed it</h3>
+<ul class="flow"><li>Site survey</li><li>House of Quality (QFD)</li><li>Function tree and functional structure</li><li>SolidWorks parts and stress analysis</li><li>Material and process selection</li><li>Bill of materials and life-cycle cost</li><li>Break-even</li><li>3D-printed model</li></ul>
+<h3>The CAD model</h3>
+<div class="cad4">
+<button class="c2" type="button" data-lb="brick" data-i="0" data-full="assets/img/brick-cad-assembly.jpg" data-cap="Assembly: main lever frame, handle, slotted hollow bar and adjustable jaw"><img src="assets/img/brick-cad-assembly.jpg" width="616" height="462" loading="lazy" alt="SolidWorks assembly of the Brick Clamper"><span>Assembly</span></button>
+<button type="button" data-lb="brick" data-i="1" data-full="assets/img/brick-cad-lever.jpg" data-cap="Main lever frame"><img src="assets/img/brick-cad-lever.jpg" width="495" height="371" loading="lazy" alt="SolidWorks model of the main lever frame"><span>Main lever frame</span></button>
+<button type="button" data-lb="brick" data-i="2" data-full="assets/img/brick-cad-bar.jpg" data-cap="Slotted hollow bar"><img src="assets/img/brick-cad-bar.jpg" width="515" height="386" loading="lazy" alt="SolidWorks model of the slotted hollow bar"><span>Slotted hollow bar</span></button>
+<button type="button" data-lb="brick" data-i="3" data-full="assets/img/brick-cad-jaw.jpg" data-cap="Adjustable jaw"><img src="assets/img/brick-cad-jaw.jpg" width="640" height="480" loading="lazy" alt="SolidWorks model of the adjustable jaw"><span>Adjustable jaw</span></button>
+<button type="button" data-lb="brick" data-i="4" data-full="assets/img/brick-cad-handle.jpg" data-cap="Handle"><img src="assets/img/brick-cad-handle.jpg" width="309" height="231" loading="lazy" alt="SolidWorks model of the red handle grip"><span>Handle</span></button>
+<button class="c2" type="button" data-lb="brick" data-i="5" data-full="assets/img/brick-cad-parts.jpg" data-cap="Parts before assembly"><img src="assets/img/brick-cad-parts.jpg" width="705" height="529" loading="lazy" alt="The four parts laid out before assembly"><span>Parts before assembly</span></button>
+<button class="c2" type="button" data-lb="brick" data-i="6" data-full="assets/img/brick-3d-print.jpg" data-cap="3D-printed model of the Brick Clamper"><img src="assets/img/brick-3d-print.jpg" width="1000" height="750" loading="lazy" alt="3D-printed model of the Brick Clamper"><span>3D-printed model</span></button>
+</div>
+<h3>Checking the parts under load</h3>
+<div class="figs">
+<button type="button" data-lb="brick" data-i="7" data-full="assets/img/brick-fea-lever.jpg" data-cap="Main lever frame: most stress is in the upper part, where the jaw pushes along the z-axis"><img src="assets/img/brick-fea-lever.jpg" width="1013" height="766" loading="lazy" alt="SolidWorks static study of the main lever frame, coloured by displacement"><span>Main lever: most stress is in the upper part, where the jaw pushes along the z-axis</span></button>
+<button type="button" data-lb="brick" data-i="8" data-full="assets/img/brick-fea-jaw.jpg" data-cap="Adjustable jaw: stress gathers at the far end, where the hinge bolts attach"><img src="assets/img/brick-fea-jaw.jpg" width="1080" height="713" loading="lazy" alt="SolidWorks static study of the adjustable jaw, coloured by displacement"><span>Adjustable jaw: stress gathers at the far end, where the hinge bolts attach</span></button>
+<button type="button" data-lb="brick" data-i="9" data-full="assets/img/brick-fea-handle.jpg" data-cap="Handle: stress gathers near the edge where it is gripped"><img src="assets/img/brick-fea-handle.jpg" width="1080" height="739" loading="lazy" alt="SolidWorks static study of the handle, coloured by displacement"><span>Handle: stress gathers near the edge where it is gripped</span></button>
+</div>
+<p class="note">SolidWorks static studies. The report's conclusion: the clamper needs a high factor of safety, because it carries large tensile loads when full of bricks.</p>
+<h3>Designed for easy manufacture</h3>
+<ul>
+<li>Fewer parts: the jaw plates are welded to the lever and to the hollow bar.</li>
+<li>A bolt through the slots locks the length, and its opening is easy to reach.</li>
+<li>Every fastener is a standard size that is easy to buy.</li>
+<li>The hollow bars are square, not round, so they line up easily, and the two similar bars are coloured differently.</li>
+</ul>
+<h3>Where the Tk 940 of materials goes</h3>
+<div class="bars" id="bom"></div>
+<h3>The business case</h3>
+<ul class="stats"><li><b>Tk 2,500</b>selling price</li><li><b>Tk 1,820</b>variable cost per unit: materials 940, labour 800, sales 20, shipping 60</li><li><b>27%</b>unit margin (Tk 680 a unit)</li><li><b>9,870</b>units to break even, of 18,000 planned over 5 years</li><li><b>Tk 55.3 lakh</b>projected profit over the 5-year life</li></ul>
+</div>
+</dialog>
+
+<style>
+dialog.lb{width:100vw;height:100dvh;max-width:none;max-height:none;margin:0;padding:0;border:0;background:#03081a;color:#fff;overflow:hidden}
+.lbt{display:flex;height:100%;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior:contain}
+.lbt::-webkit-scrollbar{display:none}
+.sl2{flex:0 0 100%;scroll-snap-align:start;display:grid;grid-template-rows:minmax(0,1fr) auto;place-items:center;margin:0;padding:68px 16px 22px}
+.sl2 img{max-width:100%;max-height:calc(100dvh - 140px);object-fit:contain;border-radius:6px}
+.sl2 figcaption{padding-top:12px;font-weight:600;color:#dfe6f4;text-align:center}
+.lbb,.lbx{position:absolute;display:grid;place-items:center;width:48px;height:48px;border-radius:50%;border:0;background:rgba(255,255,255,.14);color:#fff;cursor:pointer}
+.lbb:hover,.lbx:hover{background:rgba(255,255,255,.26)}.lbb:disabled{opacity:.3;cursor:default}.lbb svg,.lbx svg{width:22px;height:22px}
+.lbb{top:50%;transform:translateY(-50%)}.lbp{left:14px}.lbn{right:14px}.lbx{top:12px;right:12px}
+.lbc{position:absolute;top:24px;left:20px;margin:0;font-weight:600;color:#b9c4dc}
+@media (max-width:640px){.lbb{top:auto;bottom:14px;transform:none}.sl2{padding-bottom:78px}}
+</style>
+<dialog class="lb" id="lb" aria-label="Photo viewer">
+<div class="lbt" id="lbt"></div>
+<p class="lbc" id="lbc" aria-live="polite"></p>
+<button class="lbb lbp" id="lbp" type="button" aria-label="Previous photo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+<button class="lbb lbn" id="lbn" type="button" aria-label="Next photo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+<button class="lbx" id="lbx" type="button" aria-label="Close photo viewer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+</dialog>
+<style>
+dialog.v3{width:min(1180px,calc(100vw - 24px));height:min(800px,calc(100dvh - 24px));max-width:none;max-height:none;padding:0;border:0;border-radius:20px;background:radial-gradient(120% 90% at 50% 38%,#f7f9fc,#dde3ec);color:#0d1730;overflow:hidden;box-shadow:0 30px 80px rgba(0,0,0,.45)}
+dialog.v3::backdrop{background:rgba(3,8,26,.72)}
+.v3c{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none;cursor:grab;outline:none}.v3c:active{cursor:grabbing}.v3c:focus-visible{box-shadow:inset 0 0 0 3px #d4105b}
+.v3h{position:absolute;top:0;left:0;right:0;display:flex;align-items:flex-start;justify-content:space-between;gap:12px;padding:16px 16px 0 22px;pointer-events:none}
+.v3h h2{font-size:clamp(21px,2.4vw,28px);margin:0 0 3px;color:#0d1730}.v3s{margin:0;color:#4b5873;font-size:14.5px;line-height:1.4}
+.v3h .x{pointer-events:auto;color:#0d1730;border-color:#c5cddb;background:rgba(255,255,255,.7)}
+.v3m{position:absolute;inset:0;display:grid;place-items:center;margin:0;padding:0 24px;text-align:center;font-weight:600;color:#4b5873;pointer-events:none}
+.v3b{position:absolute;left:16px;right:16px;bottom:16px;display:flex;flex-wrap:wrap;gap:8px;pointer-events:none}
+.v3b .btn{pointer-events:auto;min-height:42px;padding:0 16px;font-size:15px;background:rgba(255,255,255,.88);border-color:#c5cddb;color:#0d1730}
+.v3b .btn:hover{border-color:#d4105b}.v3b .btn[aria-pressed=true]{background:#0b1f4b;border-color:#0b1f4b;color:#fff}
+@media (max-width:640px){dialog.v3{width:100vw;height:100dvh;border-radius:0}}
+</style>
+<dialog class="v3" id="v3d" aria-labelledby="v3t">
+<canvas class="v3c" id="v3c" tabindex="0" aria-label="3D model. Drag to turn it, scroll or pinch to zoom."></canvas>
+<div class="v3h"><div><h2 id="v3t">3D model</h2><p class="v3s" id="v3s"></p></div><button class="x" type="button" data-close aria-label="Close the 3D view"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
+<p class="v3m" id="v3m" aria-live="polite"></p>
+<div class="v3b"><button class="btn" type="button" id="v3x" aria-pressed="false">Explode view</button><button class="btn" type="button" id="v3r">Reset view</button></div>
+</dialog>
+
+<style>dialog.cs,dialog.cs .cs-h{background:var(--dlg)}dialog.cs .ramp .ref span{background:var(--dlg)}</style>
+
+<dialog class="cs" id="cs-bmtf" aria-labelledby="cs-bmtf-t">
+<div class="cs-h"><h2 id="cs-bmtf-t">BMTF: photos and clips</h2><button class="x" type="button" data-close aria-label="Close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
+<div class="cs-b"><p class="meta">Industrial attachment · Bangladesh Machine Tools Factory Ltd, Gazipur · 2026</p><div class="mosaic">
+<button class="m w" type="button" data-lb="bmtf" data-i="0" data-full="assets/img/bmtf-team-haas.jpg" data-cap="Trainees at the HAAS UMC-750SS 5-axis mill, BMTF"><img src="assets/img/bmtf-team-haas-sm.jpg" width="760" height="720" loading="lazy" alt="Five trainees holding certificates in front of a HAAS UMC-750SS 5-axis CNC mill"><span class="cap">Trainees at the HAAS 5-axis mill</span></button>
+<figure class="m"><video class="loop" muted loop playsinline preload="none" poster="assets/video/bmtf-gear-cutting.jpg" aria-label="Gear cutting machine at work"><source src="assets/video/bmtf-gear-cutting.mp4" type="video/mp4"></video><figcaption class="cap">Gear cutting machine</figcaption><button class="vb" type="button" aria-label="Play video"><svg class="pl" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg><svg class="pa" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 5h4v14H7zM13 5h4v14h-4z"/></svg></button></figure>
+<button class="m" type="button" data-lb="bmtf" data-i="1" data-full="assets/img/bmtf-cnc-milling.jpg" data-cap="CNC milling with coolant, BMTF"><img src="assets/img/bmtf-cnc-milling-sm.jpg" width="570" height="760" loading="lazy" alt="CNC milling cutter spraying coolant over a workpiece"><span class="cap">CNC milling with coolant</span></button>
+<figure class="m"><video class="loop" muted loop playsinline preload="none" poster="assets/video/bmtf-press.jpg" aria-label="Machine making nuts"><source src="assets/video/bmtf-press.mp4" type="video/mp4"></video><figcaption class="cap">Nut-making machine</figcaption><button class="vb" type="button" aria-label="Play video"><svg class="pl" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg><svg class="pa" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 5h4v14H7zM13 5h4v14h-4z"/></svg></button></figure>
+<figure class="m"><video class="loop" muted loop playsinline preload="none" poster="assets/video/bmtf-automatic.jpg" aria-label="Machine making several bolts at a time"><source src="assets/video/bmtf-automatic.mp4" type="video/mp4"></video><figcaption class="cap">Bolt-making machine, several bolts at a time</figcaption><button class="vb" type="button" aria-label="Play video"><svg class="pl" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg><svg class="pa" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 5h4v14H7zM13 5h4v14h-4z"/></svg></button></figure>
+<button class="m w" type="button" data-lb="bmtf" data-i="2" data-full="assets/img/bmtf-assembly-hall.jpg" data-cap="Factory hall, BMTF"><img src="assets/img/bmtf-assembly-hall-sm.jpg" width="760" height="570" loading="lazy" alt="Long factory hall with green steel trusses and workbenches"><span class="cap">Factory hall</span></button>
+<button class="m w" type="button" data-lb="bmtf" data-i="3" data-full="assets/img/bmtf-forge-hall.jpg" data-cap="Forge hall, BMTF"><img src="assets/img/bmtf-forge-hall-sm.jpg" width="570" height="760" loading="lazy" alt="Forge hall with an overhead crane and stacked metal stock" style="object-position:50% 40%"><span class="cap">Forge hall</span></button>
+<button class="m" type="button" data-lb="bmtf" data-i="4" data-full="assets/img/bmtf-galvanizing.jpg" data-cap="Galvanizing shop, BMTF"><img src="assets/img/bmtf-galvanizing-sm.jpg" width="570" height="760" loading="lazy" alt="Exterior of the galvanizing shop building" style="object-position:50% 45%"><span class="cap">Galvanizing shop</span></button>
+<figure class="m"><video class="loop" muted loop playsinline preload="none" poster="assets/video/bmtf-pole.jpg" aria-label="Machine winding and welding wire into a steel cage for a pole, with sparks"><source src="assets/video/bmtf-pole.mp4" type="video/mp4"></video><figcaption class="cap">Pole-making machine</figcaption><button class="vb" type="button" aria-label="Play video"><svg class="pl" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg><svg class="pa" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 5h4v14H7zM13 5h4v14h-4z"/></svg></button></figure>
+</div></div>
+</dialog>
+
+<script>
+{
+const $=s=>document.querySelector(s),$$=s=>Array.from(document.querySelectorAll(s));
+const root=document.documentElement;
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const nf=new Intl.NumberFormat('en-US');
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+/* Copy email */
+const copyBtn=$('#copy'),copied=$('#copied');
+copyBtn.addEventListener('click',async()=>{
+const txt=$('#email').textContent.trim();let ok=false;
+try{await navigator.clipboard.writeText(txt);ok=true;}catch(e){
+try{const r=document.createRange();r.selectNodeContents($('#email'));const s=getSelection();s.removeAllRanges();s.addRange(r);ok=document.execCommand('copy');}catch(_){}
+}
+copied.textContent=ok?'Email address copied.':'Copying is blocked here. The address is selected, so you can copy it yourself.';
+copyBtn.textContent=ok?'Copied':'Copy email';
+clearTimeout(copyBtn._t);copyBtn._t=setTimeout(()=>{copyBtn.textContent='Copy email';},2400);
+});
+
+/* Dialogs: case studies and the photo viewer */
+const openers=[];
+const openDialog=d=>{if(!d||d.open)return;openers.push(document.activeElement);d.showModal();root.classList.add('lock');};
+$$('dialog').forEach(d=>{
+d.addEventListener('close',()=>{if(!document.querySelector('dialog[open]'))root.classList.remove('lock');const o=openers.pop();if(o&&o.focus)o.focus();});
+d.addEventListener('click',e=>{if(e.target===d)d.close();});
+});
+$$('[data-open]').forEach(b=>b.addEventListener('click',()=>openDialog(document.getElementById(b.dataset.open))));
+$$('[data-close]').forEach(b=>b.addEventListener('click',()=>b.closest('dialog').close()));
+
+const lb=$('#lb'),lbt=$('#lbt'),lbc=$('#lbc'),lbp=$('#lbp'),lbn=$('#lbn');
+let lbItems=[],lbT=-1;
+const groupItems=g=>$$('[data-lb="'+g+'"][data-full]').sort((a,b)=>(+a.dataset.i)-(+b.dataset.i)).map(el=>({src:el.dataset.full,cap:el.dataset.cap||'',alt:(el.querySelector('img')||{}).alt||el.dataset.cap||''}));
+const lbIndex=()=>Math.round(lbt.scrollLeft/Math.max(1,lbt.clientWidth));
+const lbUpdate=()=>{if(lbT<0||Math.abs(lbt.scrollLeft-lbT*lbt.clientWidth)<2)lbT=-1;const i=lbIndex();lbc.textContent=lbItems.length>1?(i+1)+' of '+lbItems.length:'';lbp.disabled=i<=0;lbn.disabled=i>=lbItems.length-1;};
+const openLightbox=(g,i)=>{
+lbItems=groupItems(g);if(!lbItems.length)return;
+i=Math.max(0,Math.min(lbItems.length-1,i||0));
+lbt.innerHTML=lbItems.map((it,k)=>'<figure class="sl2"><img src="'+esc(it.src)+'" alt="'+esc(it.alt)+'"'+(Math.abs(k-i)>1?' loading="lazy"':'')+' decoding="async"><figcaption>'+esc(it.cap)+'</figcaption></figure>').join('');
+lbp.hidden=lbn.hidden=lbItems.length<2;
+openDialog(lb);
+lbT=-1;lbt.scrollLeft=i*lbt.clientWidth;lbUpdate();
+};
+const lbGo=d=>{const n=Math.max(0,Math.min(lbItems.length-1,(lbT>=0?lbT:lbIndex())+d));lbT=n;lbt.scrollTo({left:n*lbt.clientWidth,behavior:reduce?'auto':'smooth'});};
+lbp.addEventListener('click',()=>lbGo(-1));lbn.addEventListener('click',()=>lbGo(1));$('#lbx').addEventListener('click',()=>lb.close());
+lbt.addEventListener('scroll',()=>{clearTimeout(lbt._t);lbt._t=setTimeout(lbUpdate,60);},{passive:true});
+['pointerdown','wheel'].forEach(t=>lbt.addEventListener(t,()=>{lbT=-1;},{passive:true}));
+lb.addEventListener('keydown',e=>{if(e.key==='ArrowLeft'){e.preventDefault();lbGo(-1);}else if(e.key==='ArrowRight'){e.preventDefault();lbGo(1);}});
+lb.addEventListener('click',e=>{if(e.target.classList&&e.target.classList.contains('sl2'))lb.close();});
+addEventListener('resize',()=>{if(lb.open){const i=lbIndex();requestAnimationFrame(()=>{lbt.scrollLeft=i*lbt.clientWidth;});}});
+$$('[data-lb]').forEach(el=>el.addEventListener('click',()=>openLightbox(el.dataset.lb,+el.dataset.i||0)));
+
+/* 3D viewer: the SolidWorks models, turned with a finger or mouse (three.js loads only when a viewer opens) */
+const v3=$('#v3d');
+if(v3){
+const V3M={
+brick:{src:'assets/models/brick-clamper.json',lift:.014,title:'Brick Clamper',sub:'Our SolidWorks assembly: lever, slotted bar, jaw, handle, pin and bolt',view:[-.42,.2],
+ex:{lever:[0,.035,0],bar:[0,-.012,0],jaw:[-.11,-.012,0],handle:[-.056,.077,0],pin:[0,-.012,.09],bolt:[0,.012,.1]}},
+jet:{src:'assets/models/f22-jet.json',tex:'assets/models/f22-jet-camo.jpg',title:'F-22 Raptor',sub:'Our first SolidWorks assembly: 10 parts',view:[.68,.42],zoom:.82,
+ex:{nose:[0,0,.2],cockpit:[0,.1,.1],canopy:[0,.1,.1],canopy_frame:[0,.1,.1],exhaust:[0,0,-.24],wing_a:[.2,0,0],wing_b:[-.2,0,0],htail_a:[.14,0,-.16],htail_b:[-.14,0,-.16],vtail_a:[.08,.13,-.1],vtail_b:[-.08,.13,-.1]}}
+};
+const v3c=$('#v3c'),v3m=$('#v3m'),v3x=$('#v3x');
+let X=null,cur=null,exOn=false,exV=0,v3raf=0,v3t=0,v3load=0;
+const v3msg=t=>{v3m.textContent=t;v3m.hidden=!t;};
+const v3read=/* each model is a GLB stored as base64 in a .json file (the host serves .json, not .glb) */async u=>{const r=await fetch(u);if(!r.ok)throw new Error(u+' '+r.status);const s=atob((await r.json()).glb),b=new Uint8Array(s.length);for(let i=0;i<s.length;i++)b[i]=s.charCodeAt(i);return b.buffer;};
+const v3boot=async()=>{
+if(X)return X;
+const THREE=await import('three');
+const [{GLTFLoader},{OrbitControls},{RoomEnvironment}]=await Promise.all([import('three/addons/loaders/GLTFLoader.js'),import('three/addons/controls/OrbitControls.js'),import('three/addons/environments/RoomEnvironment.js')]);
+const r=new THREE.WebGLRenderer({canvas:v3c,antialias:true,alpha:true});
+r.setPixelRatio(Math.min(devicePixelRatio||1,2));r.outputColorSpace=THREE.SRGBColorSpace;r.toneMapping=THREE.ACESFilmicToneMapping;r.shadowMap.enabled=true;r.shadowMap.type=THREE.PCFSoftShadowMap;
+const sc=new THREE.Scene(),pm=new THREE.PMREMGenerator(r);sc.environment=pm.fromScene(new RoomEnvironment(),.04).texture;pm.dispose();
+const cam=new THREE.PerspectiveCamera(30,1,.01,50);
+const key=new THREE.DirectionalLight(0xffffff,2.1);key.castShadow=true;key.shadow.mapSize.set(2048,2048);key.shadow.radius=5;key.shadow.bias=-.0004;
+sc.add(key,key.target,new THREE.HemisphereLight(0xffffff,0x8a93a5,.55));
+const ground=new THREE.Mesh(new THREE.PlaneGeometry(40,40),new THREE.ShadowMaterial({opacity:.16}));ground.rotation.x=-Math.PI/2;ground.receiveShadow=true;sc.add(ground);
+const ctl=new OrbitControls(cam,v3c);ctl.enableDamping=true;ctl.dampingFactor=.08;ctl.enablePan=false;ctl.autoRotateSpeed=1.1;
+ctl.addEventListener('start',()=>{ctl.autoRotate=false;});
+X={THREE,loader:new GLTFLoader(),r,sc,cam,key,ground,ctl,cache:{}};
+return X;
+};
+const v3size=()=>{const w=v3c.clientWidth||1,h=v3c.clientHeight||1;X.r.setSize(w,h,false);X.cam.aspect=w/h;X.cam.updateProjectionMatrix();};
+const v3frame=()=>{
+const {THREE,cam,ctl,key,ground}=X,m=cur;
+for(const p of m.parts)p.o.position.copy(p.home).add(p.ex);m.root.position.y=m.def.lift||0;
+const bx=new THREE.Box3().setFromObject(m.root);
+for(const p of m.parts)p.o.position.copy(p.home);m.root.position.y=0;
+const box=new THREE.Box3().setFromObject(m.root),c=box.getCenter(new THREE.Vector3()),rad=box.getSize(new THREE.Vector3()).length()/2;
+m.zx=Math.max(1,(bx.getSize(new THREE.Vector3()).length()/2+bx.getCenter(new THREE.Vector3()).distanceTo(c))/rad*.92);m.zk=1;
+ground.position.y=box.min.y-rad*.004;
+const fit=rad/Math.sin(cam.fov*Math.PI/360)/Math.min(1,cam.aspect*1.15)*1.05*(m.def.zoom||1),[az,el]=m.def.view;
+ctl.target.copy(c);cam.position.set(c.x+fit*Math.cos(el)*Math.sin(az),c.y+fit*Math.sin(el),c.z+fit*Math.cos(el)*Math.cos(az));
+cam.near=rad/60;cam.far=rad*60;cam.updateProjectionMatrix();ctl.minDistance=rad*.8;ctl.maxDistance=fit*2.4;ctl.autoRotate=!reduce;ctl.update();
+key.position.set(c.x+rad*1.4,c.y+rad*3.2,c.z+rad*2);key.target.position.copy(c);
+Object.assign(key.shadow.camera,{left:-rad*2.2,right:rad*2.2,top:rad*2.2,bottom:-rad*2.2,near:rad*.1,far:rad*12});key.shadow.camera.updateProjectionMatrix();
+};
+const v3tick=now=>{
+v3raf=requestAnimationFrame(v3tick);
+const dt=Math.min(.1,v3t?(now-v3t)/1000:0);v3t=now;
+if(cur){exV+=((exOn?1:0)-exV)*(reduce?1:1-Math.exp(-5*dt));for(const p of cur.parts)p.o.position.copy(p.home).addScaledVector(p.ex,exV);cur.root.position.y=(cur.def.lift||0)*exV;
+const k=1+(cur.zx-1)*exV;if(Math.abs(k-cur.zk)>1e-4){X.cam.position.sub(X.ctl.target).multiplyScalar(k/cur.zk).add(X.ctl.target);cur.zk=k;}}
+X.ctl.update();X.r.render(X.sc,X.cam);
+};
+const open3d=async k=>{
+const def=V3M[k];if(!def)return;
+$('#v3t').textContent=def.title;$('#v3s').textContent=def.sub+'. Drag to turn it, scroll or pinch to zoom.';
+exOn=false;exV=0;v3x.setAttribute('aria-pressed','false');
+if(cur)cur.root.visible=false;cur=null;
+openDialog(v3);v3msg('Loading the 3D model…');
+const ticket=++v3load;
+try{
+await v3boot();if(ticket!==v3load||!v3.open)return;
+v3size();
+if(!X.cache[k]){
+const {THREE}=X,[buf,tex]=await Promise.all([v3read(def.src),def.tex?new THREE.TextureLoader().loadAsync(def.tex):null]);
+const g=await X.loader.parseAsync(buf,'');
+if(tex){tex.flipY=false;tex.colorSpace=THREE.SRGBColorSpace;tex.wrapS=tex.wrapT=THREE.RepeatWrapping;tex.anisotropy=8;}
+const parts=[];
+g.scene.traverse(o=>{if(!o.isMesh)return;o.castShadow=true;o.receiveShadow=true;if(tex&&o.material&&o.material.name==='camo'&&o.material.map!==tex){o.material.map=tex;o.material.needsUpdate=true;}const e=def.ex[o.name];if(e)parts.push({o,home:o.position.clone(),ex:new THREE.Vector3(...e)});});
+X.sc.add(g.scene);X.cache[k]={root:g.scene,parts,def};
+}
+if(ticket!==v3load||!v3.open)return;
+for(const key of Object.keys(X.cache))X.cache[key].root.visible=key===k;
+cur=X.cache[k];for(const p of cur.parts)p.o.position.copy(p.home);
+v3frame();v3msg('');
+cancelAnimationFrame(v3raf);v3t=0;v3raf=requestAnimationFrame(v3tick);
+v3c.focus({preventScroll:true});
+}catch(err){console.warn(err);if(ticket===v3load)v3msg('The 3D view could not start on this device. The pictures on the card show the same model.');}
+};
+$$('[data-3d]').forEach(b=>b.addEventListener('click',()=>open3d(b.dataset['3d'])));
+v3x.addEventListener('click',()=>{exOn=!exOn;v3x.setAttribute('aria-pressed',String(exOn));});
+$('#v3r').addEventListener('click',()=>{if(cur){exOn=false;exV=0;v3x.setAttribute('aria-pressed','false');v3frame();}});
+v3.addEventListener('close',()=>{cancelAnimationFrame(v3raf);v3raf=0;v3load++;});
+addEventListener('resize',()=>{if(X&&v3.open){v3size();}});
+window.open3d=open3d;
+}
+
+/* Factory clips: play muted while on screen, with a pause button */
+const vids=$$('video.loop');
+vids.forEach(v=>{
+const b=v.parentElement.querySelector('.vb');
+const sync=()=>{const p=v.paused;b.dataset.s=p?'paused':'playing';b.setAttribute('aria-label',p?'Play video':'Pause video');};
+b.addEventListener('click',()=>{if(v.paused){v.dataset.user='';v.play().catch(()=>{});}else{v.dataset.user='paused';v.pause();}});
+v.addEventListener('play',sync);v.addEventListener('pause',sync);sync();
+});
+if(!reduce){
+const vidWatch=new IntersectionObserver(es=>es.forEach(en=>{const v=en.target;if(en.isIntersecting){if(v.dataset.user!=='paused')v.play().catch(()=>{});}else if(!v.paused){v.pause();}}),{threshold:.35});
+vids.forEach(v=>vidWatch.observe(v));
+}
+
+/* Shared tooltip for the thesis charts */
+const tip=$('#tip');
+const showTip=(html,anchor)=>{
+tip.innerHTML=html;tip.hidden=false;
+const box=tip.parentElement.getBoundingClientRect(),a=anchor.getBoundingClientRect(),tw=tip.offsetWidth,th=tip.offsetHeight;
+let x=a.left-box.left+a.width/2-tw/2;x=Math.max(4,Math.min(box.width-tw-4,x));
+let y=a.top-box.top-th-8;if(y<0)y=a.bottom-box.top+8;
+tip.style.transform='translate('+Math.round(x)+'px,'+Math.round(y)+'px)';
+};
+const hideTip=()=>{tip.hidden=true;};
+document.addEventListener('pointerdown',e=>{if(!e.target.closest('.hit,.qrow'))hideTip();});
+
+/* Thesis chart 1: correlation with load (values from the thesis report, Figure 3.3) */
+const CORR=[
+['Apparent temperature','Feels-like temp',.63,'How hot it feels. The strongest link: hours that feel hotter carry more load.'],
+['Temperature','Temperature',.59,'Hotter hours need more cooling, so load rises.'],
+['Dew point','Dew point',.59,'More moisture in the air goes with more load.'],
+['Wind speed','Wind speed',.14,'A weak link in the same direction.'],
+['Rain','Rain',.01,'No straight-line link. Any effect may depend on the hour or the season.'],
+['Relative humidity','Humidity',-.01,'No straight-line link on its own. It may matter together with heat.'],
+['Sunshine','Sunshine',-.05,'No straight-line link.'],
+['Surface pressure','Air pressure',-.55,'Low pressure comes with hot, humid weather, so load is higher when pressure is low.']
+];
+const fr=v=>(v<0?'\u2212':'')+Math.abs(v).toFixed(2);
+const corrSvg=$('#corr');let corrW=0;
+const drawCorr=force=>{
+if(corrSvg.closest('[hidden]'))return;
+const W=Math.round(corrSvg.clientWidth||520);if(W===corrW&&!force)return;corrW=W;
+const narrow=W<460,Lm=narrow?112:166,Rm=46,T=4,B=40,rh=narrow?36:34,bh=18,H=T+B+rh*CORR.length,rr=4;
+corrSvg.setAttribute('viewBox','0 0 '+W+' '+H);corrSvg.setAttribute('height',H);
+const X=v=>Lm+(v+1)/2*(W-Lm-Rm),x0=X(0);
+let hits='',vis='';
+[[-1,'\u22121'],[-.5,'\u22120.5'],[0,'0'],[.5,'0.5'],[1,'1']].forEach(([t,lab])=>{vis+='<line x1="'+X(t)+'" x2="'+X(t)+'" y1="'+T+'" y2="'+(H-B)+'" stroke="var('+(t===0?'--axis':'--grid')+')"/><text x="'+X(t)+'" y="'+(H-B+17)+'" text-anchor="middle">'+lab+'</text>';});
+CORR.forEach(([full,short,v,note],i)=>{
+const top=T+i*rh,yc=top+rh/2,y=yc-bh/2,x1=X(v),w=Math.abs(x1-x0),col=v>=0?'var(--red)':'var(--blue)';
+let bar;
+if(w<=rr+1)bar='<rect x="'+Math.min(x0,x1)+'" y="'+y+'" width="'+Math.max(w,2)+'" height="'+bh+'" fill="'+col+'"/>';
+else{const s=v>=0?-1:1;bar='<path d="M'+x0+' '+y+'H'+(x1+s*rr)+'Q'+x1+' '+y+' '+x1+' '+(y+rr)+'V'+(y+bh-rr)+'Q'+x1+' '+(y+bh)+' '+(x1+s*rr)+' '+(y+bh)+'H'+x0+'Z" fill="'+col+'"/>';}
+hits+='<rect class="hit" data-i="'+i+'" x="0" y="'+top+'" width="'+W+'" height="'+rh+'" rx="6" fill="transparent" tabindex="0" role="img" aria-label="'+esc(full)+': correlation '+fr(v)+'. '+esc(note)+'"/>';
+const lx=v>=0?Math.max(x0,x1)+7:Math.min(x0,x1)-7;
+vis+='<text x="'+(Lm-12)+'" y="'+(yc+5)+'" text-anchor="end" class="rl">'+esc(narrow?short:full)+'</text>'+bar+'<text x="'+lx+'" y="'+(yc+5)+'" text-anchor="'+(v>=0?'start':'end')+'" class="vl">'+fr(v)+'</text>';
+});
+vis+='<text x="'+Lm+'" y="'+(H-4)+'" class="ax">'+(narrow?'\u2190 opposite':'\u2190 opposite to load')+'</text><text x="'+(W-Rm)+'" y="'+(H-4)+'" text-anchor="end" class="ax">with load \u2192</text>';
+corrSvg.innerHTML=hits+'<g pointer-events="none">'+vis+'</g>';
+corrSvg.querySelectorAll('.hit').forEach(h=>{const c=CORR[+h.dataset.i];const show=()=>showTip('<b>'+esc(c[0])+': r = '+fr(c[2])+'</b>'+esc(c[3]),h);h.addEventListener('pointerenter',show);h.addEventListener('focus',show);h.addEventListener('click',show);h.addEventListener('pointerleave',hideTip);h.addEventListener('blur',hideTip);});
+};
+
+/* Thesis chart 2: outlier screening result (Table 3.5 of the thesis report) */
+const QC=[
+['Statistically unusual',2260,'3.9%','Flagged by one method other than Isolation Forest, or only by the extra hour-and-month check.'],
+['Needs investigation',1452,'2.5%','Flagged by two methods.'],
+['Strong anomaly',1099,'1.9%','Flagged by three or four methods.'],
+['Multivariate anomaly',1056,'1.8%','Flagged only by Isolation Forest.'],
+['Event-associated anomaly',128,'0.2%','Flagged by Isolation Forest during a cyclone, the grid failure or Eid.'],
+['Missing load',91,'0.2%','No load value: short gaps of one or two hours.']
+];
+const qcMax=Math.max(...QC.map(q=>q[1]));
+$('#qc').innerHTML=QC.map(([n,h,s],i)=>'<div class="qrow" tabindex="0" data-i="'+i+'" role="img" aria-label="'+esc(n)+': '+nf.format(h)+' hours, '+s+' of all hours"><span class="qn">'+esc(n)+'</span><span class="qbar"><i style="width:'+(h/qcMax*100).toFixed(1)+'%"></i></span><span class="qv">'+nf.format(h)+'</span></div>').join('');
+$$('.qrow').forEach(r=>{const q=QC[+r.dataset.i];const show=()=>showTip('<b>'+esc(q[0])+': '+nf.format(q[1])+' hours ('+q[2]+')</b>'+esc(q[3]),r.querySelector('.qbar'));r.addEventListener('pointerenter',show);r.addEventListener('focus',show);r.addEventListener('click',show);r.addEventListener('pointerleave',hideTip);r.addEventListener('blur',hideTip);});
+
+const tabs=$$('#thesis [role=tab]');
+const selectTab=i=>{tabs.forEach((t,k)=>{const on=k===i;t.setAttribute('aria-selected',String(on));t.tabIndex=on?0:-1;document.getElementById(t.getAttribute('aria-controls')).hidden=!on;});hideTip();if(i===0)drawCorr(true);};
+tabs.forEach((t,i)=>{t.addEventListener('click',()=>selectTab(i));t.addEventListener('keydown',e=>{if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefault();const n=(i+(e.key==='ArrowRight'?1:tabs.length-1))%tabs.length;selectTab(n);tabs[n].focus();}});});
+const corrObs=new ResizeObserver(()=>drawCorr(false));corrObs.observe(corrSvg);
+drawCorr(true);
+
+/* Shuddho Shutki break-even explorer (figures from the team's business plan) */
+const BE={fc:280000,price:970,vc:740,yld:4.2,fish:130,cap:2500,ymax:30e5};
+const kg=$('#be-kg'),fish=$('#be-fish'),beSvg=$('#be-chart');
+const lakh=v=>'Tk '+(Math.abs(v)/1e5).toFixed(2)+' lakh';
+const beCalc=()=>{const q=+kg.value,f=+fish.value,vc=BE.vc+BE.yld*(f-BE.fish),cm=BE.price-vc,bep=cm>0?BE.fc/cm:Infinity,rev=q*BE.price,cost=BE.fc+q*vc;return{q,f,vc,cm,bep,rev,cost,pl:rev-cost};};
+let beW=0;
+const drawBE=r=>{
+const W=Math.round(beSvg.clientWidth||600),H=Math.round(Math.max(240,Math.min(340,W*.56)));beW=W;
+beSvg.setAttribute('viewBox','0 0 '+W+' '+H);beSvg.setAttribute('height',H);
+const L=34,R=10,T=24,B=40,iw=W-L-R,ih=H-T-B,cap=BE.cap,p=BE.price,vc=r.vc;
+const X=q=>L+q/cap*iw,Y=v=>T+ih-Math.max(0,Math.min(v,BE.ymax))/BE.ymax*ih;
+let s='';
+for(let t=0;t<=30;t+=5){const y=Y(t*1e5);s+='<line x1="'+L+'" x2="'+(W-R)+'" y1="'+y+'" y2="'+y+'" stroke="var('+(t?'--grid':'--axis')+')"/><text x="'+(L-7)+'" y="'+(y+4)+'" text-anchor="end">'+t+'</text>';}
+(W<460?[0,1000,2000]:[0,500,1000,1500,2000,2500]).forEach(q=>{s+='<text x="'+X(q)+'" y="'+(T+ih+18)+'" text-anchor="'+(q===0?'start':q===cap?'end':'middle')+'">'+nf.format(q)+'</text>';});
+s+='<text x="'+L+'" y="13" class="ax">Tk lakh a month</text><text x="'+(W-R)+'" y="'+(H-4)+'" text-anchor="end" class="ax">Dried fish sold, kg a month</text>';
+const b=Math.min(r.bep,cap);
+if(b>0)s+='<polygon points="'+X(0)+','+Y(BE.fc)+' '+X(b)+','+Y(BE.fc+b*vc)+' '+X(b)+','+Y(b*p)+' '+X(0)+','+Y(0)+'" fill="var(--bad)" fill-opacity=".1"/>';
+if(r.bep<cap)s+='<polygon points="'+X(r.bep)+','+Y(r.bep*p)+' '+X(cap)+','+Y(cap*p)+' '+X(cap)+','+Y(BE.fc+cap*vc)+'" fill="var(--good)" fill-opacity=".12"/>';
+s+='<line x1="'+L+'" x2="'+(W-R)+'" y1="'+Y(BE.fc)+'" y2="'+Y(BE.fc)+'" stroke="var(--mut)" stroke-width="1.5" stroke-dasharray="6 4"/><text x="'+(W-R)+'" y="'+(Y(BE.fc)-6)+'" text-anchor="end" class="ax">Fixed cost Tk 2.8 lakh</text>';
+s+='<line x1="'+X(0)+'" y1="'+Y(0)+'" x2="'+X(cap)+'" y2="'+Y(cap*p)+'" stroke="var(--blue)" stroke-width="2" stroke-linecap="round"/>';
+s+='<line x1="'+X(0)+'" y1="'+Y(BE.fc)+'" x2="'+X(cap)+'" y2="'+Y(BE.fc+cap*vc)+'" stroke="var(--orange)" stroke-width="2" stroke-linecap="round"/>';
+const yr=Y(cap*p),yc=Y(BE.fc+cap*vc);
+if(Math.abs(yr-yc)>=16)s+='<text x="'+(W-R-2)+'" y="'+(yr+(yr<yc?-8:16))+'" text-anchor="end" class="dl">Revenue</text><text x="'+(W-R-2)+'" y="'+(yc+(yc<yr?-8:16))+'" text-anchor="end" class="dl">Total cost</text>';
+const zy=T+14;
+if(isFinite(r.bep)&&r.bep<=cap){const bx=X(r.bep),by=Y(r.bep*p);
+s+='<line x1="'+bx+'" x2="'+bx+'" y1="'+T+'" y2="'+(T+ih)+'" stroke="var(--mut)" stroke-width="1.5" stroke-dasharray="6 4"/><circle cx="'+bx+'" cy="'+by+'" r="6" fill="var(--ink)" stroke="var(--card)" stroke-width="2"/>';
+if(bx-L>56)s+='<text x="'+(bx-8)+'" y="'+zy+'" text-anchor="end" class="zl">\u2190 Loss</text>';
+if(X(cap)-bx>70)s+='<text x="'+(bx+8)+'" y="'+zy+'" class="zl">Profit \u2192</text>';}
+else s+='<text x="'+(L+8)+'" y="'+zy+'" class="zl">Loss at every volume</text>';
+const qx=X(r.q);
+s+='<line x1="'+qx+'" x2="'+qx+'" y1="'+T+'" y2="'+(T+ih)+'" stroke="var(--ink)" stroke-opacity=".4"/><circle cx="'+qx+'" cy="'+Y(r.cost)+'" r="5" fill="var(--orange)" stroke="var(--card)" stroke-width="2"/><circle cx="'+qx+'" cy="'+Y(r.rev)+'" r="5" fill="var(--blue)" stroke="var(--card)" stroke-width="2"/>';
+beSvg.innerHTML=s;
+};
+const beTable=r=>{
+const qs=[0,500,1000,1500,2000,2500];if(isFinite(r.bep)&&r.bep<=BE.cap)qs.push(Math.round(r.bep));
+const rows=[...new Set(qs)].sort((a,b)=>a-b).map(q=>{const rev=q*BE.price,cost=BE.fc+q*r.vc,pl=rev-cost,t=Math.abs(pl)<500?'0.00':(pl<0?'\u2212':'')+(Math.abs(pl)/1e5).toFixed(2);return '<tr><td class="n">'+nf.format(q)+'</td><td class="n">'+(rev/1e5).toFixed(2)+'</td><td class="n">'+(cost/1e5).toFixed(2)+'</td><td class="n">'+t+'</td></tr>';}).join('');
+$('#be-tbl').innerHTML='<caption>Tk lakh a month, with fresh fish at Tk '+r.f+'/kg</caption><thead><tr><th class="n">Sales (kg)</th><th class="n">Revenue</th><th class="n">Total cost</th><th class="n">Profit</th></tr></thead><tbody>'+rows+'</tbody>';
+};
+const beUpdate=()=>{
+const r=beCalc();
+$('#be-kg-o').textContent=nf.format(r.q)+' kg';
+$('#be-fish-o').textContent='Tk '+r.f+'/kg';
+if(!isFinite(r.bep)){$('#be-bep').textContent='Never';$('#be-bep-s').textContent='each kg costs more to make than it sells for';}
+else{$('#be-bep').textContent=nf.format(Math.round(r.bep))+' kg';$('#be-bep-s').textContent=r.bep>BE.cap?'more than the 2,500 kg the plant can make':Math.round(r.bep/BE.cap*100)+'% of capacity';}
+const win=r.pl>=0,pl=$('#be-pl');
+$('#be-pl-l').textContent=(win?'Profit':'Loss')+' at '+nf.format(r.q)+' kg';
+pl.textContent=(win?'+':'\u2212')+lakh(r.pl);pl.className=win?'good':'bad';
+$('#be-pl-s').textContent=r.cm>0?'a month, with Tk '+Math.round(r.cm)+' left from each kg after variable costs':'a month: each kg loses Tk '+Math.round(-r.cm)+' before fixed costs';
+drawBE(r);beTable(r);dispatchEvent(new CustomEvent('be:update',{detail:r}));
+};
+const beSay=()=>{const r=beCalc();$('#be-sum').textContent='Break-even: '+(isFinite(r.bep)?nf.format(Math.round(r.bep))+' kg a month':'not reachable')+'. '+(r.pl>=0?'Profit ':'Loss ')+lakh(r.pl)+' a month at '+nf.format(r.q)+' kg.';};
+kg.addEventListener('input',beUpdate);fish.addEventListener('input',beUpdate);
+kg.addEventListener('change',beSay);fish.addEventListener('change',beSay);
+$('#be-reset').addEventListener('click',()=>{kg.value='1500';fish.value='130';beUpdate();beSay();});
+const bePointer=e=>{const rc=beSvg.getBoundingClientRect(),L=34,R=10,q=(e.clientX-rc.left-L)/Math.max(1,rc.width-L-R)*BE.cap;kg.value=String(Math.round(Math.max(0,Math.min(BE.cap,q))/50)*50);beUpdate();};
+beSvg.addEventListener('pointerdown',e=>{beSvg.setPointerCapture(e.pointerId);bePointer(e);});
+beSvg.addEventListener('pointermove',e=>{if(beSvg.hasPointerCapture(e.pointerId))bePointer(e);});
+beSvg.addEventListener('pointerup',beSay);
+const beObs=new ResizeObserver(()=>{if(Math.round(beSvg.clientWidth)!==beW)drawBE(beCalc());});beObs.observe(beSvg);
+beUpdate();
+
+/* Case-study charts */
+const RAMP=[0,0,500,700,950,1100,1300,1600,1850,2150,2450,2500];
+$('#ramp').innerHTML=RAMP.map((v,i)=>'<i style="height:'+(v/2500*100).toFixed(1)+'%" title="Month '+(i+1)+': '+nf.format(v)+' kg">'+((i===6||i===11)?'<span>'+nf.format(v)+'</span>':'')+'</i>').join('')+'<div class="ref" style="bottom:'+(1217/2500*100).toFixed(2)+'%"><span>Break-even 1,217 kg</span></div>';
+const BOM=[['Flat bar','mild steel',250],['Slotted hollow bar','mild steel',250],['Jaw plate','steel',200],['Main lever frame','mild steel',150],['Handle grip','rubber',50],['Locking pin','steel',20],['Pivot bolt','steel',20]];
+$('#bom').innerHTML=BOM.map(([p,m,c])=>'<div class="br"><span>'+esc(p)+' <small>'+esc(m)+'</small></span><i style="width:'+(c/250*100).toFixed(1)+'%"></i><b>Tk '+c+'</b></div>').join('');
+window.openLightbox=openLightbox;window.openDialog=openDialog;
+}
+</script>
+<script type="module">
+/* Syed Sabah · Line 01: the 3D factory. Three.js r160 as ES modules from jsDelivr. */
+const $ = s => document.querySelector(s), $$ = s => Array.from(document.querySelectorAll(s));
+const root = document.documentElement;
+const COARSE = matchMedia('(pointer: coarse)').matches;
+const LOWPOWER = COARSE || Math.min(screen.width, screen.height) <= 820;
+const REDUCE = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const small = () => innerWidth <= 760;
+const loader = $('#loader'), ldBar = $('#ld-bar'), ldStep = $('#ld-step');
+const step = (t, f) => { ldStep.textContent = t; ldBar.style.width = Math.round(f * 100) + '%'; };
+const lerp = (a, b, t) => a + (b - a) * t, clamp = (v, a, b) => Math.max(a, Math.min(b, v)), ease = t => t * t * (3 - 2 * t);
+const damp = (rate, dt) => 1 - Math.exp(-rate * dt);
+const rng = a => () => { a |= 0; a = a + 0x6D2B79F5 | 0; let t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; };
+const rand = rng(11);
+let booted = false;
+const fail = msg => { root.classList.add('no3d'); root.classList.remove('booting'); loader.classList.add('fail'); step(msg, 1); };
+$('#ld-go').addEventListener('click', () => loader.classList.add('gone'));
+setTimeout(() => { if (!booted) fail('The 3D factory is taking too long to load on this connection.'); }, 25000);
+
+/* The stops on the line: camera position, the point it looks at, and the side the glass panel sits on (-1 left, 1 right). */
+const STOPS = [
+  { label: 'Entrance', pos: [-5.6, 3.1, 7.6], tgt: [13, 1.9, -4], side: -1, icon: 'M6 21V4h10v17M10 12h.01M4 21h16' },
+  { label: 'Office', pos: [2.35, 1.85, 2.3], tgt: [2.35, 1.65, -7.5], side: 1, icon: 'M3 5h18v14H3zM9 9a2 2 0 1 1 0 4 2 2 0 0 1 0-4zM6 16.5c.9-1.6 5.1-1.6 6 0M14 10h4M14 13h3' },
+  { label: 'CNC', pos: [11.9, 2.15, 3.2], tgt: [10.8, 1.3, -3], side: -1, icon: 'M12 9a3 3 0 1 1 0 6 3 3 0 0 1 0-6zM12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9 7 7M17 17l2.1 2.1M4.9 19.1 7 17M17 7l2.1-2.1' },
+  { label: 'CAD designs', pos: [21.05, 2.4, 3.25], tgt: [21.22, 1.22, -0.95], mpos: [21.24, 2.95, 4.75], mtgt: [21.24, 1.3, -0.95], side: 1, wide: true, fit: 2.6, icon: 'M12 3l8 4.5v9L12 21l-8-4.5v-9zM12 12l8-4.5M12 12v9M12 12 4 7.5' },
+  { label: 'Quality check', pos: [29.8, 2.3, 3.4], tgt: [30.2, 1.35, -2.4], side: -1, icon: 'M12 3l7 3v5c0 4.5-3 8-7 10-4-2-7-5.5-7-10V6zM9 12l2 2 4-4' },
+  { label: 'Packing', pos: [39.8, 2.25, 3.2], tgt: [40.1, 1.25, -2.2], side: 1, icon: 'M3 7l9-4 9 4-9 4zM3 7v10l9 4 9-4V7M12 11v10' },
+  { label: 'R&D corner', pos: [50.3, 2.2, 3.0], tgt: [50.1, 1.8, -3.8], side: -1, icon: 'M12 21v-8M12 13c0-4-3-6-7-6 0 4 3 6 7 6zM12 11c0-3.5 2.5-5.5 6-5.5 0 3.5-2.5 5.5-6 5.5z' },
+  { label: 'Photo wall', pos: [59, 2.75, 1.7], tgt: [59, 2.75, -7.8], side: 1, icon: 'M4 8h3l2-3h6l2 3h3v11H4zM12 9.5a3.5 3.5 0 1 1 0 7 3.5 3.5 0 0 1 0-7z' },
+  { label: 'Shipping dock', pos: [70.6, 2.3, 3.7], tgt: [75, 1.3, -1.4], side: -1, icon: 'M3 6h11v10H3zM14 9h4l3 4v3h-7M7 15.7a1.8 1.8 0 1 1 0 3.6 1.8 1.8 0 0 1 0-3.6zM17 15.7a1.8 1.8 0 1 1 0 3.6 1.8 1.8 0 0 1 0-3.6z' }
+];
+const N = STOPS.length;
+const secs = $$('.stop');
+
+/* Mini map: built first, so it works even if the 3D cannot start */
+const mm = $('#mm'), mmFill = $('#mm-fill');
+STOPS.forEach((s, i) => {
+  const b = document.createElement('button');
+  b.type = 'button';
+  b.setAttribute('aria-label', s.label);
+  b.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="' + s.icon + '"/></svg><span class="lbl" aria-hidden="true">' + s.label + '</span>';
+  b.addEventListener('click', () => secs[i].scrollIntoView({ behavior: REDUCE ? 'auto' : 'smooth' }));
+  mm.appendChild(b);
+});
+const mmBtns = $$('#mm button');
+let tops = [];
+let wideW = 560;
+const measure = () => { tops = secs.map(s => s.offsetTop); const d = $('.glass.duo'); if (d) wideW = d.getBoundingClientRect().width + 24; };
+measure();
+addEventListener('resize', measure);
+new ResizeObserver(measure).observe($('#tour'));
+/* Scroll position -> stop number (fractional). The camera glides to stop k while that station's panel scrolls up into view,
+   and holds still while a panel taller than the screen is being read. */
+const scrollStop = () => { const vh = innerHeight, c = scrollY + vh / 2; let p = 0; for (let k = 1; k < tops.length; k++) p += clamp((c - (tops[k] - vh * .5)) / vh, 0, 1); return p; };
+let activeStop = -1;
+const setActive = i => { if (i === activeStop) return; activeStop = i; mmBtns.forEach((b, k) => { if (k === i) b.setAttribute('aria-current', 'step'); else b.removeAttribute('aria-current'); }); };
+const uiTick = p => { setActive(Math.round(p)); mmFill.style.width = (p / (N - 1) * 100) + '%'; if (p > .25) $('#hint').classList.add('gone'); };
+addEventListener('scroll', () => { if (!booted) uiTick(scrollStop()); }, { passive: true });
+uiTick(scrollStop());
+
+async function main() {
+  step('Loading the 3D engine…', .08);
+  const THREE = await import('three');
+  step('Loading the 3D engine…', .3);
+  const [{ RoomEnvironment }, { RoundedBoxGeometry }, { mergeGeometries }] = await Promise.all([
+    import('three/addons/environments/RoomEnvironment.js'),
+    import('three/addons/geometries/RoundedBoxGeometry.js'),
+    import('three/addons/utils/BufferGeometryUtils.js')]);
+  step('Building the factory…', .45);
+  const FD = '"Red Hat Display",system-ui,sans-serif', FT = '"Red Hat Text",system-ui,sans-serif';
+  await Promise.race([Promise.all([document.fonts.load('800 40px "Red Hat Display"'), document.fonts.load('600 30px "Red Hat Text"')]).catch(() => { }), new Promise(r => setTimeout(r, 1500))]);
+  await new Promise(r => requestAnimationFrame(r));
+
+  /* ---------- renderer, scene, camera ---------- */
+  const canvas = $('#scene');
+  const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, powerPreference: 'high-performance' });
+  renderer.setPixelRatio(Math.min(devicePixelRatio || 1, LOWPOWER ? 1.5 : 1.75));
+  renderer.setSize(innerWidth, innerHeight, false);
+  renderer.outputColorSpace = THREE.SRGBColorSpace;
+  renderer.toneMapping = THREE.ACESFilmicToneMapping;
+  renderer.shadowMap.enabled = true;
+  renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+  const ANISO = Math.min(8, renderer.capabilities.getMaxAnisotropy());
+  const scene = new THREE.Scene();
+  const camera = new THREE.PerspectiveCamera(small() ? 58 : 42, innerWidth / innerHeight, .1, 170);
+  const pm = new THREE.PMREMGenerator(renderer);
+  scene.environment = pm.fromScene(new RoomEnvironment(), .04).texture;
+  pm.dispose();
+  const C_DAY = new THREE.Color(0xc5ccd5), C_NIGHT = new THREE.Color(0x04060c);
+  scene.background = C_DAY.clone();
+  scene.fog = new THREE.Fog(C_DAY.clone(), 26, 82);
+
+  /* ---------- canvas textures ---------- */
+  const mk = (w, h) => { const c = document.createElement('canvas'); c.width = w; c.height = h; return [c, c.getContext('2d')]; };
+  const ctex = (c, wrap) => { const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = ANISO; if (wrap) t.wrapS = t.wrapT = THREE.RepeatWrapping; return t; };
+  const say = (g, s, x, y, px, wt = 700, col = '#fff', al = 'left', f = FD) => { g.font = wt + ' ' + px + 'px ' + f; g.fillStyle = col; g.textAlign = al; g.textBaseline = 'alphabetic'; g.fillText(s, x, y); };
+  const wrapText = (g, s, maxW) => { const out = []; let line = ''; for (const w of s.split(' ')) { const t = line ? line + ' ' + w : w; if (g.measureText(t).width > maxW && line) { out.push(line); line = w; } else line = t; } if (line) out.push(line); return out; };
+  function concrete(n) {
+    const [c, g] = mk(n, n); g.fillStyle = '#8f9398'; g.fillRect(0, 0, n, n);
+    for (let i = 0; i < 220; i++) { const x = rand() * n, y = rand() * n, r = n * (.03 + rand() * .12), lt = rand() < .5 ? '255,255,255' : '20,20,20'; const gr = g.createRadialGradient(x, y, 0, x, y, r); gr.addColorStop(0, 'rgba(' + lt + ',' + (.025 + rand() * .045) + ')'); gr.addColorStop(1, 'rgba(' + lt + ',0)'); g.fillStyle = gr; g.fillRect(x - r, y - r, r * 2, r * 2); }
+    const im = g.getImageData(0, 0, n, n), d = im.data; for (let i = 0; i < d.length; i += 4) { const v = (rand() - .5) * 18; d[i] += v; d[i + 1] += v; d[i + 2] += v; } g.putImageData(im, 0, 0);
+    g.fillStyle = 'rgba(30,32,36,.55)'; g.fillRect(0, 0, n, 2); g.fillRect(0, 0, 2, n);
+    return c;
+  }
+  function corrugated() { const [c, g] = mk(256, 256); for (let x = 0; x < 256; x++) { const s = .5 + .5 * Math.sin(x / 256 * Math.PI * 16); const v = Math.round(150 + s * 52); g.fillStyle = 'rgb(' + v + ',' + (v + 3) + ',' + (v + 8) + ')'; g.fillRect(x, 0, 1, 256); } for (let i = 0; i < 26; i++) { g.fillStyle = 'rgba(70,60,50,' + rand() * .06 + ')'; g.fillRect(rand() * 256, 150 + rand() * 106, 4 + rand() * 30, 6 + rand() * 100); } return c; }
+  function stripes(w, h, a, b, n) { const [c, g] = mk(w, h); g.fillStyle = a; g.fillRect(0, 0, w, h); g.fillStyle = b; for (let x = 0; x < w; x += w / n) g.fillRect(x, 0, w / n / 2.6, h); return c; }
+  function cardboard() { const [c, g] = mk(256, 256); g.fillStyle = '#b48c5c'; g.fillRect(0, 0, 256, 256); for (let i = 0; i < 1500; i++) { g.fillStyle = 'rgba(80,55,25,' + rand() * .08 + ')'; g.fillRect(rand() * 256, rand() * 256, 2, 2); } g.fillStyle = 'rgba(208,184,144,.85)'; g.fillRect(0, 112, 256, 32); return c; }
+  function hazard() { const [c, g] = mk(128, 64); g.fillStyle = '#f2c230'; g.fillRect(0, 0, 128, 64); g.fillStyle = '#1b1d21'; for (let x = -64; x < 192; x += 32) { g.beginPath(); g.moveTo(x, 64); g.lineTo(x + 16, 64); g.lineTo(x + 80, 0); g.lineTo(x + 64, 0); g.fill(); } return c; }
+  function pegboard() { const [c, g] = mk(512, 320); g.fillStyle = '#c9a77a'; g.fillRect(0, 0, 512, 320); g.fillStyle = 'rgba(60,40,20,.55)'; for (let y = 12; y < 320; y += 20) for (let x = 12; x < 512; x += 20) { g.beginPath(); g.arc(x, y, 3, 0, 7); g.fill(); } return c; }
+  function arrowTex() { const [c, g] = mk(256, 128); g.fillStyle = 'rgba(245,247,250,.92)'; g.beginPath(); g.moveTo(30, 44); g.lineTo(150, 44); g.lineTo(150, 18); g.lineTo(226, 64); g.lineTo(150, 110); g.lineTo(150, 84); g.lineTo(30, 84); g.closePath(); g.fill(); return c; }
+  function signTex(lines, w = 1024, h = 256, bg = '#0b1f4b', fg = '#fff') {
+    const [c, g] = mk(w, h); g.fillStyle = bg; g.fillRect(0, 0, w, h); g.strokeStyle = 'rgba(255,255,255,.3)'; g.lineWidth = 6; g.strokeRect(12, 12, w - 24, h - 24);
+    lines.forEach(l => say(g, l[0], w / 2, l[1], l[2], l[3] || 800, l[4] || fg, 'center'));
+    return ctex(c);
+  }
+  function certTex(title, sub, year) {
+    const [c, g] = mk(560, 420); g.fillStyle = '#fbf7ee'; g.fillRect(0, 0, 560, 420);
+    g.strokeStyle = '#0b1f4b'; g.lineWidth = 8; g.strokeRect(16, 16, 528, 388); g.lineWidth = 2; g.strokeRect(30, 30, 500, 360);
+    g.fillStyle = '#d4105b'; g.beginPath(); g.arc(280, 86, 26, 0, 7); g.fill();
+    g.strokeStyle = '#fff'; g.lineWidth = 5; g.beginPath(); g.moveTo(268, 86); g.lineTo(277, 95); g.lineTo(293, 76); g.stroke();
+    g.font = '800 33px ' + FD; const lines = wrapText(g, title, 450); lines.forEach((l, i) => say(g, l, 280, 168 + i * 40, 33, 800, '#0d1730', 'center'));
+    g.font = '500 23px ' + FT; wrapText(g, sub, 450).forEach((l, i) => say(g, l, 280, 182 + lines.length * 40 + i * 30, 23, 500, '#4b5873', 'center', FT));
+    say(g, year, 280, 372, 26, 700, '#0b1f4b', 'center'); return ctex(c);
+  }
+  function tagTex(text) {
+    const [c, g] = mk(320, 200); g.fillStyle = '#f3dcab'; g.fillRect(0, 0, 320, 200); g.fillStyle = 'rgba(0,0,0,.25)'; g.beginPath(); g.arc(160, 22, 9, 0, 7); g.fill();
+    let px = 34, ls; do { g.font = '800 ' + px + 'px ' + FD; ls = wrapText(g, text, 286); px -= 2; } while ((ls.length > 3 || ls.some(l => g.measureText(l).width > 296)) && px > 18);
+    px += 2; ls.forEach((l, i) => say(g, l, 160, 116 + (i - (ls.length - 1) / 2) * px * 1.15, px, 800, '#1b2338', 'center')); return ctex(c);
+  }
+
+  /* ---------- materials ---------- */
+  const mats = [];
+  const std = o => { const m = new THREE.MeshStandardMaterial(o); mats.push(m); return m; };
+  const tiled = (m, tx, ty) => { m.userData.tile = [tx, ty]; return m; };
+  const M = {
+    floor: tiled(std({ map: ctex(concrete(LOWPOWER ? 512 : 1024), true), roughness: .9 }), 6, 6),
+    aisle: std({ color: 0x6e7a74, roughness: .55 }),
+    yellow: std({ color: 0xf2c230, roughness: .55 }),
+    arrow: std({ map: ctex(arrowTex()), transparent: true, alphaTest: .4, roughness: .6 }),
+    wallLow: std({ color: 0x46505e, roughness: .85 }),
+    wallHigh: tiled(std({ map: ctex(corrugated(), true), roughness: .55, metalness: .35 }), 4.6, 6.9),
+    roof: std({ color: 0x3a3f47, roughness: .9 }),
+    steelDark: std({ color: 0x4a5058, metalness: .65, roughness: .45 }),
+    steel: std({ color: 0xb8bfc7, metalness: .85, roughness: .3 }),
+    dark: std({ color: 0x2c3137, metalness: .55, roughness: .5 }),
+    paint: std({ color: 0xd8dce1, metalness: .2, roughness: .42 }),
+    paint2: std({ color: 0x525a63, metalness: .25, roughness: .5 }),
+    green: std({ color: 0x5c7d62, metalness: .2, roughness: .5 }),
+    rubber: std({ color: 0x1d2025, roughness: .9 }),
+    wood: std({ color: 0xa57f55, roughness: .75 }),
+    card: std({ map: ctex(cardboard()), roughness: .95 }),
+    red: std({ color: 0xc62f30, roughness: .5 }),
+    hazard: tiled(std({ map: ctex(hazard(), true), roughness: .6 }), .5, .25),
+    alu: std({ color: 0xc9ced4, metalness: .75, roughness: .3 }),
+    carpet: std({ color: 0x3d4656, roughness: 1 }),
+    white: std({ color: 0xeef0f2, roughness: .6 }),
+    peg: std({ map: ctex(pegboard()), roughness: .85 }),
+    blueBin: std({ color: 0x2f6fb8, roughness: .6 }),
+    terracotta: std({ color: 0xb5653a, roughness: .8 }),
+    soil: std({ color: 0x3b2a1e, roughness: 1 }),
+    leaf: std({ color: 0x3f8a4a, roughness: .7, side: THREE.DoubleSide }),
+    pcb: std({ color: 0x1f6b3a, roughness: .6 }),
+    pallet: std({ color: 0xb08a5a, roughness: .85 }),
+    forklift: std({ color: 0xf2b630, roughness: .5, metalness: .2 }),
+    glass: new THREE.MeshStandardMaterial({ color: 0xcfe3ff, transparent: true, opacity: .14, roughness: .05, metalness: .3, depthWrite: false }),
+    roll: tiled(std({ map: ctex(stripes(256, 64, '#9aa3ad', '#7f8892', 8), true), metalness: .4, roughness: .5 }), 1.2, 1.7),
+    win: new THREE.MeshBasicMaterial({ color: 0xe9f2ff, toneMapped: false }),
+    sky: new THREE.MeshBasicMaterial({ color: 0xf4f8ff, toneMapped: false }),
+    outside: new THREE.MeshBasicMaterial({ color: 0xdfe9f5, toneMapped: false }),
+    panelLight: new THREE.MeshBasicMaterial({ color: 0xf6f8ff, toneMapped: false }),
+    led: new THREE.MeshBasicMaterial({ color: 0xdcecff, toneMapped: false }),
+    hidden: new THREE.MeshBasicMaterial({ visible: false })
+  };
+  const WIN_DAY = new THREE.Color(0xe9f2ff), WIN_NIGHT = new THREE.Color(0x0d1a33);
+  const OUT_DAY = new THREE.Color(0xdfe9f5), OUT_NIGHT = new THREE.Color(0x0a1224);
+
+  /* ---------- building helpers: S is merged into a few big meshes at the end; D keeps parts that move or can be clicked ---------- */
+  const S = new THREE.Group(), D = new THREE.Group(); scene.add(S, D);
+  const tileUV = (geo, mat, w, h) => { const t = mat.userData && mat.userData.tile; if (!t) return; const uv = geo.attributes.uv; for (let i = 0; i < uv.count; i++) uv.setXY(i, uv.getX(i) * w / t[0], uv.getY(i) * h / t[1]); };
+  const put = (geo, mat, x, y, z, p = S, cast = true) => { const m = new THREE.Mesh(geo, mat); m.position.set(x, y, z); m.castShadow = cast; m.receiveShadow = true; p.add(m); return m; };
+  const B = (w, h, d, mat, x, y, z, p, cast) => { const g = new THREE.BoxGeometry(w, h, d); tileUV(g, mat, Math.max(w, d), h); return put(g, mat, x, y, z, p, cast); };
+  const RB = (w, h, d, r, mat, x, y, z, p, cast) => put(new RoundedBoxGeometry(w, h, d, 2, r), mat, x, y, z, p, cast);
+  const CY = (rt, rb, h, mat, x, y, z, p, seg = 20, cast) => put(new THREE.CylinderGeometry(rt, rb, h, seg), mat, x, y, z, p, cast);
+  const PL = (w, h, mat, x, y, z, p = S, ry = 0) => { const g = new THREE.PlaneGeometry(w, h); tileUV(g, mat, w, h); const m = put(g, mat, x, y, z, p, false); m.rotation.y = ry; return m; };
+  const FL = (w, h, mat, x, z, y = .004, p = S) => { const m = PL(w, h, mat, x, y, z, p); m.rotation.x = -Math.PI / 2; return m; };
+  const tex = t => new THREE.MeshBasicMaterial({ map: t, toneMapped: false });
+  const lit = t => std({ map: t, roughness: .7 });
+  const clickables = [];
+  const clickable = (obj, label, act, drag = false) => { obj.userData.label = label; obj.userData.act = act || null; obj.userData.drag = drag; clickables.push(obj); return obj; };
+  const proxy = (w, h, d, x, y, z, label, act, drag) => clickable(put(new THREE.BoxGeometry(w, h, d), M.hidden, x, y, z, D, false), label, act, drag);
+  const hang = (t, x, z, w = 2.6, h = .62, y = 5.3) => { PL(w, h, lit(t), x, y, z); const L = 7.05 - y - h / 2; B(.015, L, .015, M.dark, x - w * .4, y + h / 2 + L / 2, z, S, false); B(.015, L, .015, M.dark, x + w * .4, y + h / 2 + L / 2, z, S, false); };
+  const outline = (x0, z0, x1, z1) => { const w = x1 - x0, d = z1 - z0; FL(w, .07, M.yellow, (x0 + x1) / 2, z0, .006); FL(w, .07, M.yellow, (x0 + x1) / 2, z1, .006); FL(.07, d, M.yellow, x0, (z0 + z1) / 2, .006); FL(.07, d, M.yellow, x1, (z0 + z1) / 2, .006); };
+  const openLB = (g, i) => () => window.openLightbox && window.openLightbox(g, i);
+  const openDlg = id => () => window.openDialog && window.openDialog(document.getElementById(id));
+  const openCV = () => { const a = $('#cv-link'); if (a) a.click(); };
+
+  /* ---------- the hall ---------- */
+  FL(112, 30, M.floor, 36, 1, 0);
+  FL(112, 3.4, M.aisle, 36, 5.1);
+  FL(112, .09, M.yellow, 36, 3.36, .006); FL(112, .09, M.yellow, 36, 6.84, .006);
+  for (let x = -3; x < 78; x += 6.5) FL(1, .5, M.arrow, x, 5.1, .008);
+  outline(8.6, -4.6, 12.1, -1.35); outline(29.9, -4.5, 32.2, -1.95); outline(39.6, -4.5, 42.5, -1.85);
+  B(112, 1.5, .3, M.wallLow, 36, .75, -8.15);
+  PL(112, 6.9, M.wallHigh, 36, 4.95, -8.0);
+  for (let x = -5; x < 78; x += 6) { PL(4.4, 1.3, M.win, x + 3, 6.1, -7.97); B(4.6, .08, .08, M.dark, x + 3, 6.79, -7.95, S, false); B(4.6, .08, .08, M.dark, x + 3, 5.41, -7.95, S, false); }
+  B(.3, 1.5, 30, M.wallLow, -8.15, .75, 1); PL(30, 6.9, M.wallHigh, -8.0, 4.95, 1, S, Math.PI / 2);
+  B(.08, 2.4, 1.9, M.paint2, -7.95, 1.2, 4.6, S, false); PL(1.9, .32, lit(signTex([['ENTRANCE', 172, 150]], 1024, 256, '#0a7d1e')), -7.9, 2.65, 4.6, S, Math.PI / 2);
+  B(112, 1.5, .3, M.wallLow, 36, .75, 11.15); PL(112, 6.9, M.wallHigh, 36, 4.95, 11.0, S, Math.PI);
+  const rw = (z0, z1, y0, y1) => PL(z1 - z0, y1 - y0, M.wallHigh, 80, (y0 + y1) / 2, (z0 + z1) / 2, S, -Math.PI / 2);
+  rw(-14, -4.2, 0, 8.4); rw(.2, 16, 0, 8.4); rw(-4.2, .2, 4.6, 8.4);
+  const RY = 8.4;
+  { const r = PL(112, 30, M.roof, 36, RY, 1); r.rotation.x = Math.PI / 2; }
+  for (let x = -6; x <= 78; x += 6) {
+    B(.14, .2, 30, M.steelDark, x, 7.05, 1, S, false); B(.14, .2, 30, M.steelDark, x, RY - .15, 1, S, false);
+    for (let k = 0; k < 16; k++) { const m = B(.05, 1.3, .05, M.steelDark, x, 7.7, -13.1 + k * 1.8, S, false); m.rotation.x = k % 2 ? .55 : -.55; }
+  }
+  for (let z = -7; z <= 10; z += 2.8) B(112, .1, .12, M.steelDark, 36, RY - .3, z, S, false);
+  for (let x = -3; x < 78; x += 6) { const s = PL(4.6, 2.2, M.sky, x, RY - .03, -1.2); s.rotation.x = Math.PI / 2; }
+  for (let x = -6; x <= 78; x += 12) { B(.36, 7.2, .05, M.steelDark, x, 3.6, -7.55); B(.36, 7.2, .05, M.steelDark, x, 3.6, -7.85); B(.05, 7.2, .3, M.steelDark, x, 3.6, -7.7); B(.46, 1.1, .42, M.hazard, x, .55, -7.7); }
+  { const p = CY(.07, .07, 112, M.red, 36, 4.75, -7.72, S, 12, false); p.rotation.z = Math.PI / 2; const q = CY(.05, .05, 112, M.steel, 36, 5.0, -7.72, S, 12, false); q.rotation.z = Math.PI / 2; B(112, .06, .3, M.steel, 36, 5.25, -7.62, S, false); }
+  for (const x of [6.6, 30.6, 54.2]) { CY(.085, .085, .42, M.red, x, 1.15, -7.75, S, 16); CY(.03, .03, .1, M.dark, x, 1.41, -7.75, S, 10); PL(.36, .2, lit(signTex([['FIRE', 150, 140]], 512, 256, '#c62f30')), x, 1.7, -7.97); }
+  PL(7.4, 1.5, lit(signTex([['SYED SABAH  ·  LINE 01', 120, 82], ['Industrial & Production Engineering', 200, 48, 600, '#cfd8ea']], 1024, 256)), 13, 4.3, -7.96);
+  PL(1.1, .8, lit(signTex([['SAFETY', 100, 70], ['FIRST', 190, 70]], 512, 372, '#f2c230', '#1b1d21')), 18.5, 3.2, -7.96);
+
+  /* lamps: shades and glowing discs, switched on one by one in the intro */
+  const lampPos = []; for (let x = -3; x < 78; x += 6) for (const z of [-4.6, 1.6]) lampPos.push([x, z]);
+  lampPos.sort((a, b) => a[0] - b[0]);
+  const NL = lampPos.length, o3 = new THREE.Object3D(), lampCol = new THREE.Color();
+  const shades = new THREE.InstancedMesh(new THREE.CylinderGeometry(.12, .34, .32, 18, 1, true), std({ color: 0x4a5058, metalness: .6, roughness: .45, side: THREE.DoubleSide }), NL);
+  const discs = new THREE.InstancedMesh(new THREE.CircleGeometry(.3, 20), new THREE.MeshBasicMaterial({ color: 0xffffff, toneMapped: false }), NL);
+  lampPos.forEach(([x, z], i) => { o3.position.set(x, 6.95, z); o3.rotation.set(0, 0, 0); o3.updateMatrix(); shades.setMatrixAt(i, o3.matrix); o3.position.y = 6.79; o3.rotation.x = Math.PI / 2; o3.updateMatrix(); discs.setMatrixAt(i, o3.matrix); discs.setColorAt(i, lampCol.setRGB(0, 0, 0)); B(.012, .14, .012, M.dark, x, 7.08, z, S, false); });
+  scene.add(shades, discs);
+
+  /* ---------- lights ---------- */
+  const hemi = new THREE.HemisphereLight(0xeef3f8, 0x4d525a, 0);
+  const sun = new THREE.DirectionalLight(0xfff3e2, 0);
+  sun.castShadow = true; sun.shadow.mapSize.set(LOWPOWER ? 1024 : 2048, LOWPOWER ? 1024 : 2048);
+  Object.assign(sun.shadow.camera, { left: -12, right: 12, top: 12, bottom: -12, near: 1, far: 45 });
+  sun.shadow.bias = -.0004; sun.shadow.normalBias = .02;
+  const work = new THREE.PointLight(0xffd7a1, 0, 18, 2), work2 = new THREE.PointLight(0x9fc0ff, 0, 14, 2);
+  scene.add(hemi, sun, sun.target, work, work2);
+
+  /* ---------- conveyor and the parts riding on it ---------- */
+  const CV = { x0: 14.6, x1: 75.4, z: -3.2, y: .9, w: .8 }, LEN = CV.x1 - CV.x0, MID = (CV.x0 + CV.x1) / 2, QC_X = 31, PACK_X = 41;
+  B(LEN, .14, .06, M.dark, MID, CV.y - .05, CV.z - .43); B(LEN, .14, .06, M.dark, MID, CV.y - .05, CV.z + .43);
+  for (let x = CV.x0 + .4; x < CV.x1; x += 2) { B(.06, CV.y - .1, .06, M.dark, x, (CV.y - .1) / 2, CV.z - .42); B(.06, CV.y - .1, .06, M.dark, x, (CV.y - .1) / 2, CV.z + .42); B(.06, .06, .84, M.dark, x, .3, CV.z, S, false); }
+  for (let x = CV.x0 + 3; x < CV.x1; x += 10) { const e = CY(.04, .04, .05, M.red, x, CV.y + .06, CV.z + .5, S, 14); e.rotation.x = Math.PI / 2; B(.12, .1, .1, M.yellow, x, CV.y - .02, CV.z + .5); }
+  const beltTex = ctex(stripes(128, 32, '#23262b', '#2f333a', 8), true); beltTex.repeat.set(LEN, 1);
+  const belt = new THREE.Mesh(new THREE.BoxGeometry(LEN, .03, CV.w), std({ map: beltTex, roughness: .85 })); belt.position.set(MID, CV.y, CV.z); belt.receiveShadow = true; scene.add(belt);
+  const hubPts = [[0, 0], [.16, 0], [.17, .012], [.17, .03], [.12, .036], [.075, .044], [.07, .1], [.05, .112], [.03, .112], [.03, .06], [0, .06]].map(([x, y]) => new THREE.Vector2(x, y));
+  const hubGeo = new THREE.LatheGeometry(hubPts, 32);
+  const SP = 1.6, NI = Math.floor(LEN / SP);
+  const hubs = new THREE.InstancedMesh(hubGeo, std({ color: 0xc4cad1, metalness: .85, roughness: .28 }), NI);
+  const cartons = new THREE.InstancedMesh(new THREE.BoxGeometry(.46, .34, .4), M.card, NI);
+  hubs.castShadow = cartons.castShadow = true;
+  const WHITE = new THREE.Color(1, 1, 1), FLAG = new THREE.Color(1, .5, .18);
+  for (let i = 0; i < NI; i++) hubs.setColorAt(i, WHITE);
+  scene.add(hubs, cartons);
+  const itemPrev = new Float32Array(NI).fill(-1);
+  /* the strip curtain where cartons leave for the dock */
+  { const cm = new THREE.MeshStandardMaterial({ color: 0xbfd6e6, transparent: true, opacity: .45, roughness: .2, side: THREE.DoubleSide, depthWrite: false });
+    for (let k = 0; k < 7; k++) PL(.12, .9, cm, CV.x1, CV.y + .5, CV.z - .36 + k * .12, S, Math.PI / 2);
+    B(.08, 1.05, .08, M.yellow, CV.x1, CV.y + .52, CV.z - .5); B(.08, 1.05, .08, M.yellow, CV.x1, CV.y + .52, CV.z + .5); B(.08, .1, 1.08, M.yellow, CV.x1, CV.y + 1.05, CV.z); }
+
+  /* ---------- stations 0 and 1: entrance and office ---------- */
+  FL(7.8, 4.05, M.carpet, 2.3, -5.83, .01);
+  PL(7.8, 2.9, M.glass, 2.3, 1.45, -3.8); for (let x = -1.6; x <= 6.21; x += 1.3) B(.05, 2.9, .07, M.alu, x, 1.45, -3.8, S, false);
+  B(7.8, .07, .09, M.alu, 2.3, 2.9, -3.8, S, false); B(7.8, .1, .09, M.alu, 2.3, .05, -3.8, S, false);
+  PL(4.05, 2.9, M.glass, 6.2, 1.45, -5.83, S, Math.PI / 2); B(.09, .07, 4.05, M.alu, 6.2, 2.9, -5.83, S, false);
+  B(.12, 2.9, 4.05, M.paint, -1.6, 1.45, -5.83, S, false);
+  PL(7.7, 1.36, M.white, 2.3, 2.1, -7.97);
+  const certs = [['BSc in Industrial & Production Engineering', 'AUST, Dhaka · CGPA 3.45 / 4.00', '2023 – 2027'], ['A Levels: 2 As, 1 B', 'Maple Leaf International School, Dhaka', '2022'], ['O Levels: 7 A*s', 'Maple Leaf International School, Dhaka', '2019'], ['AHZ Associates Student Achievement Award', 'For 2 As in A Levels', '2022'], ['The Daily Star O & A Level Award', 'For 7 A*s in O Levels', '2020'], ["Pearson Edexcel High Achievers' Award", 'For 7 A*s', '2020']];
+  certs.forEach((c, i) => { const x = -.75 + (i % 3) * .98, y = i < 3 ? 2.42 : 1.78; B(.66, .52, .03, M.dark, x, y, -7.92, S, false); clickable(PL(.6, .45, lit(certTex(...c)), x, y, -7.9, D), c[0] + ' · ' + c[2]); });
+  PL(2.1, 1.3, M.peg, 4.85, 2.05, -7.9); B(2.18, .05, .04, M.wood, 4.85, 2.72, -7.9, S, false); B(2.18, .05, .04, M.wood, 4.85, 1.38, -7.9, S, false);
+  const skills = ['Production planning and control', 'Inventory: EOQ, reorder point, safety stock', 'Supply chain management', 'Statistical quality control', 'Acceptance sampling', 'ERP (basic)', 'MS Excel', 'Python', 'MATLAB', 'pc/MRP', 'SolidWorks (basic)', 'AutoCAD (basic)'];
+  skills.forEach((s, i) => { const x = 4.05 + (i % 4) * .53, y = 2.45 - Math.floor(i / 4) * .38; B(.012, .012, .06, M.steel, x, y + .12, -7.86, S, false); clickable(PL(.42, .26, lit(tagTex(s)), x, y, -7.865, D), 'Skill: ' + s); });
+  B(1.8, .05, .8, M.wood, .9, .76, -6.7); for (const [dx, dz] of [[-.82, -.33], [.82, -.33], [-.82, .33], [.82, .33]]) B(.05, .74, .05, M.dark, .9 + dx, .37, -6.7 + dz);
+  B(.36, .02, .25, M.dark, .9, .79, -6.65); { const s = B(.36, .23, .012, M.dark, .9, .9, -6.79); s.rotation.x = -.25; const sc = PL(.33, .2, M.led, .9, .9, -6.782); sc.rotation.x = -.25; }
+  RB(.48, .08, .46, .03, M.dark, 1.1, .48, -6.05); RB(.48, .5, .07, .03, M.dark, 1.1, .8, -5.82); CY(.03, .03, .4, M.steel, 1.1, .24, -6.05, S, 10); for (let k = 0; k < 5; k++) { const a = k / 5 * Math.PI * 2; const leg = B(.3, .03, .04, M.dark, 1.1 + Math.cos(a) * .15, .05, -6.05 + Math.sin(a) * .15); leg.rotation.y = -a; }
+  CY(.16, .12, .34, M.terracotta, 5.7, .17, -4.4, S, 16); for (let k = 0; k < 7; k++) { const lf = B(.05, .6, .015, M.leaf, 5.7 + Math.cos(k) * .04, .55, -4.4 + Math.sin(k) * .04); lf.rotation.set(Math.sin(k * 2) * .3, k, Math.cos(k * 3) * .3); }
+
+  /* ---------- station 2: a 5-axis CNC mill cutting a wheel hub (the cutting area sits behind the window on the right) ---------- */
+  const cncX = 10.3, cncZ = -3.0, cx = cncX + .58;
+  B(2.9, .12, 2.3, M.dark, cncX, .06, cncZ);
+  RB(2.7, .75, 2.1, .04, M.paint, cncX, .495, cncZ);
+  B(.12, 1.55, 2.1, M.paint, cncX - 1.29, 1.645, cncZ); B(.12, 1.55, 2.1, M.paint, cncX + 1.29, 1.645, cncZ);
+  B(2.7, 1.55, .1, M.paint, cncX, 1.645, cncZ - 1.0); B(2.7, .12, 2.1, M.paint, cncX, 2.48, cncZ, S, false);
+  PL(2.4, 1.4, std({ color: 0xe9edf2, emissive: 0x8ea4bd, emissiveIntensity: .35, roughness: .6 }), cncX, 1.65, cncZ - .94);
+  B(2.2, .03, .05, M.led, cncX, 2.4, cncZ - .3, S, false);
+  B(1.3, 1.5, .06, M.paint, cncX - .62, 1.62, cncZ + 1.05); B(.05, .9, .04, M.dark, cncX - .1, 1.6, cncZ + 1.1);
+  { const [c, g] = mk(512, 256); g.fillStyle = '#0b1f4b'; g.fillRect(0, 0, 512, 256); say(g, '5-AXIS', 256, 118, 92, 800, '#fff', 'center'); say(g, 'CNC MILL', 256, 200, 62, 700, '#ff5c93', 'center'); PL(.62, .31, lit(ctex(c)), cncX - .62, 1.95, cncZ + 1.085); }
+  for (const [w, h, x, y] of [[1.25, .07, .66, 2.32], [1.25, .07, .66, .93], [.07, 1.45, .06, 1.62], [.07, 1.45, 1.26, 1.62]]) B(w, h, .06, M.dark, cncX + x, y, cncZ + 1.05, S, false);
+  PL(1.15, 1.3, M.glass, cncX + .66, 1.62, cncZ + 1.08);
+  B(.16, .55, .46, M.paint2, cx - .52, 1.15, cncZ + .05); B(.16, .55, .46, M.paint2, cx + .52, 1.15, cncZ + .05);
+  B(.38, 1.3, .38, M.paint2, cx, 1.85, cncZ - .72);
+  const cradle = new THREE.Group(); cradle.position.set(cx, 1.3, cncZ + .05); D.add(cradle);
+  put(new THREE.BoxGeometry(.88, .12, .46), M.steel, 0, 0, 0, cradle);
+  const table = new THREE.Group(); table.position.y = .1; cradle.add(table);
+  put(new THREE.CylinderGeometry(.25, .25, .07, 32), M.dark, 0, 0, 0, table);
+  put(hubGeo, std({ color: 0xd4d9de, metalness: .9, roughness: .25 }), 0, .035, 0, table);
+  const head = new THREE.Group(); head.position.set(cx, 2.02, cncZ - .3); D.add(head);
+  put(new THREE.BoxGeometry(.34, .42, .42), M.paint2, 0, 0, 0, head);
+  put(new THREE.CylinderGeometry(.06, .07, .26, 18), M.steel, 0, -.32, .02, head);
+  const tool = put(new THREE.CylinderGeometry(.012, .012, .16, 10), M.steel, 0, -.52, .02, head);
+  const NP = 70, coolPos = new Float32Array(NP * 3), coolVel = new Float32Array(NP * 3), coolAge = new Float32Array(NP);
+  const coolGeo = new THREE.BufferGeometry(); coolGeo.setAttribute('position', new THREE.BufferAttribute(coolPos, 3));
+  const coolant = new THREE.Points(coolGeo, new THREE.PointsMaterial({ color: 0xd2ecff, size: .022, transparent: true, opacity: .75, depthWrite: false }));
+  coolant.frustumCulled = false; scene.add(coolant);
+  for (let i = 0; i < NP; i++) { coolAge[i] = rand() * 1.2; coolPos[i * 3] = cx; coolPos[i * 3 + 1] = 1.4; coolPos[i * 3 + 2] = cncZ; }
+  const towerMats = [new THREE.MeshBasicMaterial({ color: 0x3a1010 }), new THREE.MeshBasicMaterial({ color: 0x3a3310 }), new THREE.MeshBasicMaterial({ color: 0x29e06a, toneMapped: false })];
+  CY(.015, .015, .25, M.dark, cncX + 1.15, 2.66, cncZ + .85, S, 8);
+  towerMats.forEach((m, k) => put(new THREE.CylinderGeometry(.045, .045, .085, 16), m, cncX + 1.15, 2.83 + (2 - k) * .09, cncZ + .85, S, false));
+  B(.5, .06, .06, M.dark, cncX + 1.55, 1.85, cncZ + .7, S, false);
+  { const a = -.5, nx = Math.sin(a), nz = Math.cos(a), px = cncX + 1.8, pz = cncZ + .95;
+    const pend = B(.42, .55, .08, M.dark, px, 1.65, pz); pend.rotation.y = a;
+    const [c, g] = mk(512, 600); g.fillStyle = '#071322'; g.fillRect(0, 0, 512, 600); say(g, 'PROGRAM  O1024  WHEEL HUB', 24, 52, 28, 700, '#7fd3ff', 'left', FT);
+    ['N100 G90 G54 G17', 'N110 M06 T03', 'N120 S8000 M03', 'N130 G01 X12.50 Y-4.00 F800', 'N140 G02 X14.00 Y-2.50 R1.50', 'N150 G01 Z-2.20', 'N160 A25.0 C90.0', 'N170 G01 X10.80 F650'].forEach((l, i) => say(g, l, 24, 120 + i * 50, 30, 500, i === 3 ? '#ffffff' : '#9fb5c9', 'left', FT));
+    g.fillStyle = '#d4105b'; g.fillRect(14, 238, 6, 34);
+    const sc = PL(.37, .44, tex(ctex(c)), px + nx * .045, 1.67, pz + nz * .045); sc.rotation.y = a; }
+  { const ch = B(3.0, .04, .55, M.steel, cncX + 2.85, 1.04, CV.z); ch.rotation.z = -.04; B(3.0, .14, .03, M.steel, cncX + 2.85, 1.09, CV.z - .28, S, false); B(3.0, .14, .03, M.steel, cncX + 2.85, 1.09, CV.z + .28, S, false); }
+  hang(signTex([['CNC MACHINING', 160, 100]]), cncX, -1.2);
+  proxy(2.9, 2.5, 2.3, cncX, 1.3, cncZ, 'Photos and clips from BMTF', openDlg('cs-bmtf'));
+
+  /* ---------- station 3: the CAD bay. Our SolidWorks Brick Clamper on a turntable, the F-22 on a display stand.
+     Both models come from the real files (the STEP export and the SolidWorks assembly) and load after the hall is built. ---------- */
+  const ax = 21.2, az = -.95, cX = ax - .78, jX = ax + .8;
+  B(3.7, .06, 1.1, M.wood, ax, .93, az); B(3.6, .03, 1.0, M.dark, ax, .25, az);
+  for (const [dx, dz] of [[-1.79, -.5], [1.79, -.5], [-1.79, .5], [1.79, .5]]) B(.06, .9, .06, M.dark, ax + dx, .45, az + dz);
+  B(3.7, .9, .04, M.peg, ax, 1.4, az - .55, S, false);
+  for (let k = 0; k < 2; k++) B(.2, .11, .28, M.blueBin, ax - .15 + k * .22, 1.015, az - .36);
+  CY(.08, .1, .03, M.dark, ax + 1.62, .975, az - .38, S, 14); { const arm = B(.025, .55, .025, M.dark, ax + 1.62, 1.25, az - .38); arm.rotation.z = .25; const lamp = CY(.04, .1, .12, M.dark, ax + 1.52, 1.5, az - .33, S, 14); lamp.rotation.z = -.8; }
+  const ttC = new THREE.Group(); ttC.position.set(cX, .975, az); D.add(ttC);
+  put(new THREE.CylinderGeometry(.4, .42, .03, 48), M.dark, 0, 0, 0, ttC);
+  const clampG = new THREE.Group(); clampG.position.y = .016; clampG.scale.setScalar(1.9); ttC.add(clampG);
+  const ttJ = new THREE.Group(); ttJ.position.set(jX, .975, az); D.add(ttJ);
+  put(new THREE.CylinderGeometry(.21, .24, .03, 40), M.dark, 0, 0, 0, ttJ);
+  put(new THREE.CylinderGeometry(.011, .015, .37, 14), M.steel, 0, .2, 0, ttJ);
+  const jetPivot = new THREE.Group(); jetPivot.position.y = .455; jetPivot.rotation.set(-.07, 0, .09); ttJ.add(jetPivot);
+  const jetG = new THREE.Group(); jetG.scale.setScalar(.7); jetPivot.add(jetG);
+  { const [c, g] = mk(512, 128); g.fillStyle = '#0b1f4b'; g.fillRect(0, 0, 512, 128); say(g, 'F-22 RAPTOR', 256, 84, 58, 800, '#fff', 'center'); const pl = PL(.3, .075, lit(ctex(c)), jX, .99, az + .46); pl.rotation.x = -.5; }
+  { const [c, g] = mk(512, 128); g.fillStyle = '#0b1f4b'; g.fillRect(0, 0, 512, 128); say(g, 'BRICK CLAMPER', 256, 84, 52, 800, '#fff', 'center'); const pl = PL(.3, .075, lit(ctex(c)), cX, .99, az + .46); pl.rotation.x = -.5; }
+  hang(signTex([['CAD DESIGNS', 160, 100]]), ax, .3);
+  { const pc = proxy(.84, .6, .84, cX, 1.28, az, 'Drag to turn the Brick Clamper', null, true); pc.userData.spin = 'c'; }
+  { const pj = proxy(1, .5, 1, jX, 1.42, az, 'Drag to turn the F-22 Raptor', null, true); pj.userData.spin = 'j'; }
+  /* how far each part slides out in the explode view, in model metres */
+  const CLAMP_EX = { lever: [0, .035, 0], bar: [0, -.012, 0], jaw: [-.11, -.012, 0], handle: [-.056, .077, 0], pin: [0, -.012, .09], bolt: [0, .012, .1] };
+  const JET_EX = { nose: [0, 0, .2], cockpit: [0, .1, .1], canopy: [0, .1, .1], canopy_frame: [0, .1, .1], exhaust: [0, 0, -.24], wing_a: [.2, 0, 0], wing_b: [-.2, 0, 0], htail_a: [.14, 0, -.16], htail_b: [-.14, 0, -.16], vtail_a: [.08, .13, -.1], vtail_b: [-.08, .13, -.1] };
+  const models = { c: { parts: [], exT: 1, exV: 1, spin: 0, tt: ttC, loaded: false }, j: { parts: [], exT: 1, exV: 1, spin: .6, tt: ttJ, loaded: false } };
+  const loadModels = async () => {
+    try {
+      const { GLTFLoader } = await import('three/addons/loaders/GLTFLoader.js');
+      const L = new GLTFLoader();
+      const prep = (g, holder, table, st) => {
+        g.scene.traverse(o => {
+          if (!o.isMesh) return;
+          o.castShadow = true; o.receiveShadow = true;
+          const m = o.material; if (m && !mats.includes(m)) mats.push(m); if (m && m.map) m.map.anisotropy = ANISO;
+          const e = table[o.name]; if (e) st.parts.push({ o, home: o.position.clone(), ex: new THREE.Vector3(...e) });
+        });
+        holder.add(g.scene); st.loaded = true;
+      };
+      /* each model is a GLB stored as base64 inside a .json file (the host serves .json but not .glb);
+         the F-22's camouflage picture is its own .jpg and goes back on the camo material here */
+      const readGLB = async url => { const r = await fetch(url); if (!r.ok) throw new Error(url + ' ' + r.status); const s = atob((await r.json()).glb), u = new Uint8Array(s.length); for (let i = 0; i < s.length; i++) u[i] = s.charCodeAt(i); return u.buffer; };
+      const [cb, jb, camo] = await Promise.all([readGLB('assets/models/brick-clamper.json'), readGLB('assets/models/f22-jet.json'), new THREE.TextureLoader().loadAsync('assets/models/f22-jet-camo.jpg')]);
+      camo.flipY = false; camo.colorSpace = THREE.SRGBColorSpace; camo.wrapS = camo.wrapT = THREE.RepeatWrapping;
+      const [c, j] = await Promise.all([L.parseAsync(cb, ''), L.parseAsync(jb, '')]);
+      j.scene.traverse(o => { if (o.isMesh && o.material && o.material.name === 'camo' && o.material.map !== camo) { o.material.map = camo; o.material.needsUpdate = true; } });
+      prep(c, clampG, CLAMP_EX, models.c); prep(j, jetG, JET_EX, models.j);
+    } catch (e) { console.warn('The CAD models did not load', e); }
+  };
+
+  /* ---------- station 4: the quality check on the line ---------- */
+  B(.12, 1.95, .12, M.paint, QC_X, .975, CV.z - .62); B(.12, 1.95, .12, M.paint, QC_X, .975, CV.z + .62);
+  RB(.34, .3, 1.5, .03, M.paint, QC_X, 2.05, CV.z);
+  B(.8, .32, .05, M.dark, QC_X, 2.05, CV.z + .8); B(.05, .2, .05, M.dark, QC_X, 2.05, CV.z + .76, S, false);
+  { const [c, g] = mk(512, 192); g.fillStyle = '#05080f'; g.fillRect(0, 0, 512, 192); say(g, '89.5% PASSED', 256, 92, 66, 800, '#39d98a', 'center', FT); say(g, 'every outlier check', 256, 156, 36, 600, '#9fb5c9', 'center', FT); PL(.74, .28, tex(ctex(c)), QC_X, 2.05, CV.z + .83); }
+  const curtainMat = new THREE.MeshBasicMaterial({ color: 0x29e06a, transparent: true, opacity: .1, side: THREE.DoubleSide, depthWrite: false, toneMapped: false });
+  PL(1.1, .95, curtainMat, QC_X, CV.y + .5, CV.z, D, Math.PI / 2);
+  const scan = put(new THREE.BoxGeometry(.02, .015, 1.12), new THREE.MeshBasicMaterial({ color: 0x7dffb0, toneMapped: false }), QC_X, CV.y + .3, CV.z, D, false);
+  const beacon = put(new THREE.CylinderGeometry(.07, .07, .13, 18), new THREE.MeshBasicMaterial({ color: 0x29e06a, toneMapped: false }), QC_X, 2.27, CV.z + .5, D, false);
+  B(.5, .04, .4, M.dark, 29.3, .02, -1.25); CY(.03, .03, 1.25, M.dark, 29.3, .65, -1.25, S, 10);
+  { const a = .3, mon = B(1.08, .68, .05, M.dark, 29.3, 1.55, -1.25); mon.rotation.y = a;
+    const [c, g] = mk(1024, 640); g.fillStyle = '#0a1222'; g.fillRect(0, 0, 1024, 640); say(g, 'THESIS DATA  ·  correlation with load (r)', 40, 64, 34, 700, '#cfe0f5', 'left', FT);
+    const cr = [['Feels-like temp', .63], ['Temperature', .59], ['Dew point', .59], ['Wind speed', .14], ['Rain', .01], ['Humidity', -.01], ['Sunshine', -.05], ['Air pressure', -.55]], x0 = 600;
+    g.fillStyle = '#334466'; g.fillRect(x0 - 1, 90, 2, 500);
+    cr.forEach(([n, v], i) => { const y = 110 + i * 60, w = v * 340; g.fillStyle = v >= 0 ? '#eb6263' : '#338ced'; g.fillRect(v >= 0 ? x0 : x0 + w, y, Math.max(Math.abs(w), 4), 34); say(g, n, 40, y + 27, 28, 600, '#e9edf7', 'left', FT); say(g, (v < 0 ? '−' : '') + Math.abs(v).toFixed(2), v >= 0 ? x0 + w + 14 : x0 + w - 14, y + 27, 26, 700, '#ffffff', v >= 0 ? 'left' : 'right', FT); });
+    const sc = PL(1.0, .62, tex(ctex(c)), 29.3 + .03 * Math.sin(a), 1.55, -1.25 + .03 * Math.cos(a)); sc.rotation.y = a; }
+  { const bx = 32.6, bz = -4.45; B(.62, .04, .52, M.yellow, bx, .02, bz); B(.62, .5, .03, M.yellow, bx, .27, bz - .25); B(.62, .5, .03, M.yellow, bx, .27, bz + .25); B(.03, .5, .52, M.yellow, bx - .3, .27, bz); B(.03, .5, .52, M.yellow, bx + .3, .27, bz); const fm = std({ color: 0xe8853a, metalness: .7, roughness: .35 }); for (let k = 0; k < 3; k++) { const h = put(hubGeo, fm, bx - .12 + k * .12, .06 + k * .05, bz + (k - 1) * .08); h.rotation.x = k * .4; } }
+  hang(signTex([['QUALITY CHECK', 160, 100]]), QC_X, -1.4);
+  proxy(1.2, 1.0, .1, 29.3, 1.55, -1.2, 'Thesis: correlation of weather with load');
+
+  /* ---------- station 5: the packing machine and its console ---------- */
+  RB(.36, 1.95, 1.4, .03, M.green, PACK_X - .86, .975, CV.z); RB(.36, 1.95, 1.4, .03, M.green, PACK_X + .86, .975, CV.z);
+  RB(2.1, .56, 1.4, .04, M.green, PACK_X, 2.2, CV.z);
+  B(1.38, .62, .05, M.green, PACK_X, 1.16, CV.z + .68); PL(1.38, .45, M.glass, PACK_X, 1.695, CV.z + .69); B(1.38, 1.05, .05, M.green, PACK_X, 1.44, CV.z - .68);
+  for (const x of [PACK_X - 1.25, PACK_X + 1.25]) B(.05, 1.1, .05, M.yellow, x, .55, CV.z + .95);
+  B(2.5, .05, .05, M.yellow, PACK_X, 1.08, CV.z + .95); B(2.5, .05, .05, M.yellow, PACK_X, .6, CV.z + .95);
+  { const [c, g] = mk(512, 160); g.fillStyle = '#0b1f4b'; g.fillRect(0, 0, 512, 160); say(g, 'VACUUM PACK + QR', 256, 100, 52, 800, '#fff', 'center'); PL(.9, .28, lit(ctex(c)), PACK_X, 2.2, CV.z + .715); }
+  const sealer = put(new THREE.BoxGeometry(1.2, .14, .62), M.steel, PACK_X, 1.6, CV.z, D);
+  for (let k = 0; k < 4; k++) B(.92, .03, .72, M.card, PACK_X + 2.4, .04 + k * .035, CV.z - 1.45);
+  const cons = new THREE.Group(); cons.position.set(39.25, 0, -1.25); D.add(cons);
+  RB(.62, 1.0, .46, .03, M.paint2, 0, .5, 0, cons);
+  const panel = new THREE.Group(); panel.position.set(0, 1.06, .05); panel.rotation.x = .6; cons.add(panel);
+  put(new THREE.BoxGeometry(.72, .05, .52), M.dark, 0, 0, 0, panel);
+  const dial = (() => { const [c, g] = mk(512, 512); g.fillStyle = '#f4f5f2'; g.beginPath(); g.arc(256, 256, 250, 0, 7); g.fill(); g.lineWidth = 26; g.strokeStyle = '#d9534f'; g.beginPath(); g.arc(256, 300, 190, Math.PI, Math.PI * 1.5); g.stroke(); g.strokeStyle = '#3aa76d'; g.beginPath(); g.arc(256, 300, 190, Math.PI * 1.5, Math.PI * 2); g.stroke(); g.fillStyle = '#1b2338';
+    for (let k = -5; k <= 5; k++) { const a = Math.PI * 1.5 + k / 5 * Math.PI / 2; g.save(); g.translate(256 + Math.cos(a) * 160, 300 + Math.sin(a) * 160); g.rotate(a + Math.PI / 2); g.fillRect(-3, -14, 6, k % 5 ? 18 : 30); g.restore(); if (k % 5 === 0) say(g, k < 0 ? '−5' : String(k), 256 + Math.cos(a) * 116, 312 + Math.sin(a) * 116, 34, 800, '#1b2338', 'center', FT); }
+    say(g, 'PROFIT / LOSS', 256, 400, 34, 800, '#1b2338', 'center', FT); say(g, 'Tk lakh a month', 256, 440, 26, 600, '#4b5873', 'center', FT); return ctex(c); })();
+  { const d = put(new THREE.CircleGeometry(.17, 40), lit(dial), -.12, .028, -.02, panel, false); d.rotation.x = -Math.PI / 2; }
+  const needle = new THREE.Group(); needle.position.set(-.12, .033, -.02 + 44 / 512 * .34); panel.add(needle);
+  put(new THREE.BoxGeometry(.008, .004, .13), M.red, 0, 0, -.065, needle, false);
+  put(new THREE.CylinderGeometry(.012, .012, .008, 14), M.dark, 0, 0, 0, needle, false);
+  const leverG = new THREE.Group(); leverG.position.set(.22, .03, .05); panel.add(leverG);
+  put(new THREE.CylinderGeometry(.04, .05, .04, 16), M.dark, 0, 0, 0, leverG);
+  const lrod = new THREE.Group(); leverG.add(lrod);
+  put(new THREE.CylinderGeometry(.012, .012, .26, 10), M.steel, 0, .13, 0, lrod);
+  put(new THREE.SphereGeometry(.035, 16, 12), M.red, 0, .27, 0, lrod);
+  const [dispC, dispG] = mk(512, 160), dispT = ctex(dispC);
+  { const d = put(new THREE.PlaneGeometry(.34, .1), tex(dispT), -.12, .028, .2, panel, false); d.rotation.x = -Math.PI / 2; }
+  const nfmt = new Intl.NumberFormat('en-US');
+  const drawDisplay = r => { dispG.fillStyle = '#05080f'; dispG.fillRect(0, 0, 512, 160); say(dispG, 'BREAK-EVEN ' + (isFinite(r.bep) ? nfmt.format(Math.round(r.bep)) + ' kg' : 'NEVER'), 20, 64, 44, 800, '#39d98a', 'left', FT); say(dispG, 'SALES ' + nfmt.format(r.q) + ' kg  ·  FISH Tk ' + r.f, 20, 128, 34, 600, '#9fb5c9', 'left', FT); dispT.needsUpdate = true; };
+  hang(signTex([['PACKING', 160, 100]]), PACK_X, -1.4);
+  proxy(.8, 1.2, .6, 39.25, .7, -1.25, 'Break-even console: move the sliders in the panel');
+
+  /* ---------- station 6: the R&D corner ---------- */
+  const rx = 50.1, rz = -.9;
+  B(1.7, .05, .9, M.wood, rx, .9, rz); for (const [dx, dz] of [[-.8, -.4], [.8, -.4], [-.8, .4], [.8, .4]]) B(.05, .88, .05, M.dark, rx + dx, .44, rz + dz);
+  CY(.13, .1, .24, M.terracotta, rx - .5, 1.045, rz - .05, S, 18); CY(.12, .12, .02, M.soil, rx - .5, 1.155, rz - .05, S, 18);
+  for (let k = 0; k < 9; k++) { const a = k / 9 * Math.PI * 2, lf = B(.035, .34 + (k % 3) * .06, .012, M.leaf, rx - .5 + Math.cos(a) * .05, 1.33, rz - .05 + Math.sin(a) * .05); lf.rotation.set(Math.sin(a) * .25, a, Math.cos(a) * .25); }
+  B(.008, .14, .004, M.steel, rx - .42, 1.18, rz + .02); B(.008, .14, .004, M.steel, rx - .4, 1.18, rz + .02); B(.05, .07, .008, std({ color: 0x1d4fa0, roughness: .6 }), rx - .41, 1.28, rz + .02);
+  const ledMat = new THREE.MeshBasicMaterial({ color: 0x29e06a, toneMapped: false }); put(new THREE.SphereGeometry(.009, 8, 6), ledMat, rx - .41, 1.33, rz + .03, D, false);
+  B(.11, .008, .055, M.pcb, rx - .15, .93, rz + .15); B(.03, .008, .03, M.dark, rx - .15, .936, rz + .15, S, false);
+  B(.4, .02, .27, M.alu, rx + .35, .935, rz + .05);
+  { const lid = B(.4, .26, .012, M.alu, rx + .35, 1.07, rz - .09); lid.rotation.x = -.22;
+    const [c, g] = mk(640, 420); g.fillStyle = '#0d1b2a'; g.fillRect(0, 0, 640, 420); say(g, 'RootToFruit dashboard', 30, 56, 34, 800, '#e9edf7', 'left', FT); say(g, 'demo data', 610, 56, 22, 600, '#7f93ab', 'right', FT);
+    [['Soil moisture', '42%', '#4fc3f7'], ['Temperature', '29 °C', '#ffb74d'], ['Humidity', '71%', '#81c784'], ['Irrigation', 'AUTO', '#ff5c93']].forEach(([n, v, col], i) => { const x = 30 + (i % 2) * 300, y = 100 + Math.floor(i / 2) * 150; g.fillStyle = 'rgba(255,255,255,.06)'; g.fillRect(x, y, 280, 130); say(g, n, x + 18, y + 40, 24, 600, '#9fb5c9', 'left', FT); say(g, v, x + 18, y + 102, 52, 800, col, 'left', FT); });
+    const sc = PL(.37, .23, tex(ctex(c)), rx + .35, 1.075, rz - .082); sc.rotation.x = -.22; }
+  const posterMat = new THREE.MeshBasicMaterial({ color: 0x9aa3ad });
+  B(1.52, 2.0, .04, M.dark, rx, 2.85, -7.93, S, false);
+  clickable(PL(1.42, 1.88, posterMat, rx, 2.85, -7.9, D), 'Open the RootToFruit poster', openLB('poster', 0));
+  new THREE.TextureLoader().load('assets/img/poster-roottofruit-sm.jpg', t => { t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = ANISO; posterMat.map = t; posterMat.color.set(0xffffff); posterMat.needsUpdate = true; });
+  hang(signTex([['R & D', 160, 100]]), rx, -1.4);
+
+  /* ---------- station 7: the photo wall ---------- */
+  const PH = [['himalayas-nepal-2023', 1.5, 'Himalayas, Nepal · 2023'], ['jaflong-2026', .75, 'Jaflong · 2026'], ['pashupatinath-nepal-2023', 1.333, 'Pashupatinath, Nepal · 2023'], ['coxs-bazar-2023', 1.5, "Cox's Bazar · 2023"], ['habiganj-2026', .689, 'Habiganj · 2026'], ['sundarbans-2024', 1.333, 'Sundarbans · 2024'], ['barishal-2022', 1.5, 'Barishal · 2022'], ['kuakata-2022', 1.5, 'Kuakata · 2022']];
+  const photoMats = [];
+  PL(7.6, 3.4, M.white, 59, 2.75, -7.97);
+  [[0, 4, 3.38], [4, 8, 2.12]].forEach(([a, b, y]) => {
+    const row = PH.slice(a, b), H = 1.0, gap = .32, total = row.reduce((s, r) => s + r[1] * H, 0) + gap * (row.length - 1);
+    let x = 59 - total / 2;
+    row.forEach((r, k) => {
+      const w = r[1] * H, cxp = x + w / 2, i = a + k;
+      B(w + .1, H + .1, .04, M.dark, cxp, y, -7.93, S, false);
+      const pm2 = new THREE.MeshBasicMaterial({ color: 0x2a3242 }); photoMats[i] = pm2;
+      clickable(PL(w, H, pm2, cxp, y, -7.905, D), r[2], openLB('photos', i));
+      x += w + gap;
+    });
+    B(6.6, .05, .08, M.dark, 59, y + .64, -7.86, S, false); PL(6.4, .025, M.led, 59, y + .615, -7.815);
+  });
+  let photosLoaded = false;
+  const loadPhotos = () => { if (photosLoaded) return; photosLoaded = true; const L = new THREE.TextureLoader(); PH.forEach((r, i) => L.load('assets/img/photo-' + r[0] + '-sm.jpg', t => { t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = ANISO; photoMats[i].map = t; photoMats[i].color.set(0xffffff); photoMats[i].needsUpdate = true; })); };
+  hang(signTex([['PHOTO WALL', 160, 100]]), 59, -1.4);
+
+  /* ---------- station 8: the shipping dock ---------- */
+  PL(4.4, 1.7, M.roll, 79.95, 3.75, -2, S, -Math.PI / 2);
+  B(.5, .5, 4.9, M.paint2, 79.7, 4.85, -2);
+  B(.25, 4.6, .25, M.yellow, 79.85, 2.3, -4.35); B(.25, 4.6, .25, M.yellow, 79.85, 2.3, .35);
+  B(.2, .4, .5, M.rubber, 79.85, .5, -4.0); B(.2, .4, .5, M.rubber, 79.85, .5, 0);
+  B(2.0, .04, 3.4, M.steelDark, 78.9, .02, -2); FL(2.0, .12, M.hazard, 78.9, -3.75, .045); FL(2.0, .12, M.hazard, 78.9, -.25, .045);
+  PL(14, 6.5, M.outside, 84, 3.1, -2, S, -Math.PI / 2);
+  FL(8, 8, std({ color: 0x777d84, roughness: .95 }), 84, -2, -.01);
+  const pallet = (x, z) => { for (let k = 0; k < 5; k++) B(1.2, .022, .14, M.pallet, x, .132, z - .4 + k * .2); for (const dz of [-.4, 0, .4]) for (const dx of [-.5, 0, .5]) B(.14, .1, .14, M.pallet, x + dx, .06, z + dz); };
+  pallet(74.4, -.35); pallet(76.1, -1.9); pallet(77.6, .4);
+  for (const [x, z, n] of [[76.1, -1.9, 3], [77.6, .4, 2]]) for (let k = 0; k < n; k++) for (const [dx, dz] of [[-.25, -.2], [.25, -.2], [-.25, .2], [.25, .2]]) B(.46, .34, .38, M.card, x + dx, .32 + k * .345, z + dz);
+  B(.46, .34, .38, M.card, 74.15, .32, -.55); B(.46, .34, .38, M.card, 74.65, .32, -.15);
+  const cvBox = put(new THREE.BoxGeometry(.72, .5, .5), M.card, 74.4, .74, -.35, D);
+  { const [c, g] = mk(720, 500); g.fillStyle = '#f7f3ea'; g.fillRect(0, 0, 720, 500); g.strokeStyle = '#1b2338'; g.lineWidth = 6; g.strokeRect(14, 14, 692, 472); say(g, 'CURRICULUM VITAE', 360, 110, 58, 800, '#0b1f4b', 'center'); say(g, 'Syed Sabah Bin Mannan', 360, 190, 46, 700, '#1b2338', 'center'); say(g, 'syed.sabah.1301@gmail.com', 360, 262, 34, 600, '#4b5873', 'center', FT); say(g, 'linkedin.com/in/SyedSabah', 360, 312, 34, 600, '#4b5873', 'center', FT); g.fillStyle = '#d4105b'; g.fillRect(200, 360, 320, 74); say(g, 'TAP TO OPEN', 360, 410, 36, 800, '#fff', 'center');
+    clickable(PL(.62, .43, lit(ctex(c)), 74.4, .74, -.095, D), 'Open my CV (PDF)', openCV); clickable(cvBox, 'Open my CV (PDF)', openCV); }
+  { const fx = 77.6, fz = 2.6, fy = M.forklift; RB(1.2, .7, .9, .06, fy, fx, .6, fz); B(1.2, .06, .9, M.dark, fx, 1.95, fz); for (const [dx, dz] of [[-.55, -.4], [-.55, .4], [.45, -.4], [.45, .4]]) B(.05, 1.0, .05, M.dark, fx + dx, 1.45, fz + dz); B(.1, 2.2, .7, M.dark, fx - .7, 1.1, fz); B(.9, .04, .12, M.steel, fx - 1.2, .12, fz - .22); B(.9, .04, .12, M.steel, fx - 1.2, .12, fz + .22); RB(.5, .45, .7, .04, M.dark, fx + .35, .95, fz); for (const [dx, dz] of [[-.4, -.48], [-.4, .48], [.4, -.48], [.4, .48]]) { const w = CY(.2, .2, .16, M.rubber, fx + dx, .2, fz + dz, S, 18); w.rotation.x = Math.PI / 2; } }
+  hang(signTex([['SHIPPING', 160, 100]]), 75, -1.4);
+
+  /* ---------- merge the static parts into a handful of draw calls ---------- */
+  step('Building the factory…', .8);
+  {
+    S.updateMatrixWorld(true);
+    const buckets = new Map();
+    S.traverse(o => {
+      if (!o.isMesh) return;
+      const k = o.material.uuid + (o.castShadow ? 'c' : 'n');
+      if (!buckets.has(k)) buckets.set(k, { mat: o.material, geos: [], cast: o.castShadow });
+      const g = o.geometry.index ? o.geometry.toNonIndexed() : o.geometry.clone();
+      g.applyMatrix4(o.matrixWorld);
+      for (const n of Object.keys(g.attributes)) if (n !== 'position' && n !== 'normal' && n !== 'uv') g.deleteAttribute(n);
+      buckets.get(k).geos.push(g);
+    });
+    scene.remove(S);
+    for (const { mat, geos, cast } of buckets.values()) { const merged = mergeGeometries(geos, false); geos.forEach(g => g.dispose()); if (!merged) continue; const m = new THREE.Mesh(merged, mat); m.castShadow = cast; m.receiveShadow = true; m.matrixAutoUpdate = false; scene.add(m); }
+  }
+
+  /* ---------- camera path ---------- */
+  const V3 = a => new THREE.Vector3(...a);
+  const curveD = new THREE.CatmullRomCurve3(STOPS.map(s => V3(s.pos)), false, 'centripetal');
+  const curveM = new THREE.CatmullRomCurve3(STOPS.map(s => V3(s.mpos || s.pos)), false, 'centripetal');
+  const TGD = STOPS.map(s => V3(s.tgt)), TGM = STOPS.map(s => V3(s.mtgt || s.tgt));
+  const camPos = new THREE.Vector3(), camTgt = new THREE.Vector3(), tmp = new THREE.Vector3(), right = new THREE.Vector3(), up = new THREE.Vector3(0, 1, 0);
+  let pS = scrollStop(), mx = 0, my = 0, mxS = 0, myS = 0;
+  addEventListener('pointermove', e => { if (e.pointerType === 'mouse') { mx = e.clientX / innerWidth * 2 - 1; my = e.clientY / innerHeight * 2 - 1; } }, { passive: true });
+  let viewSide = null;
+  const panelShift = k => { const W = innerWidth, s = STOPS[k]; return s.side * (s.wide ? Math.min(wideW, W * .58) : Math.min(560, W * .4)) * .5; };
+  const applyView = shift => {
+    const W = innerWidth, H = innerHeight;
+    if (small()) camera.setViewOffset(W, H, 0, H * .2, W, H);
+    else camera.setViewOffset(W, H, shift, 0, W, H);
+  };
+  const onResize = () => { renderer.setSize(innerWidth, innerHeight, false); camera.aspect = innerWidth / innerHeight; camera.fov = small() ? 58 : 42; camera.updateProjectionMatrix(); viewSide = null; };
+  /* a stop with `fit` (metres of models to show) moves its desktop camera back along its line of sight
+     until that width fits in the space beside its panel; capped so tall, narrow windows stay sensible */
+  const BASE = STOPS.map(s => V3(s.pos)), BASEM = STOPS.map(s => V3(s.mpos || s.pos));
+  let fitKey = '';
+  const refit = () => {
+    const W = innerWidth, H = innerHeight, key = W + 'x' + H + 'x' + Math.round(wideW);
+    if (key === fitKey) return false;
+    fitKey = key;
+    const tanD = Math.tan(THREE.MathUtils.degToRad(42 / 2)), tanM = Math.tan(THREE.MathUtils.degToRad(58 / 2));
+    STOPS.forEach((s, k) => {
+      if (!s.fit) return;
+      const dir = BASE[k].clone().sub(TGD[k]), d0 = dir.length();
+      const panel = s.wide ? Math.min(wideW, W * .58) : Math.min(560, W * .4);
+      const free = Math.max(260, W - panel);
+      const d = Math.min(d0 * 1.9, Math.max(d0, s.fit * H / (.86 * free * 2 * tanD)));
+      curveD.points[k].copy(TGD[k]).addScaledVector(dir.normalize(), d);
+      const dirM = BASEM[k].clone().sub(TGM[k]), dM = dirM.length();
+      const need = s.fit * H / (.9 * W * 2 * tanM);
+      curveM.points[k].copy(TGM[k]).addScaledVector(dirM.normalize(), Math.min(dM * 1.6, Math.max(dM * .75, need)));
+    });
+    return true;
+  };
+  addEventListener('resize', onResize);
+
+  /* ---------- day and night shift ---------- */
+  const shiftBtn = $('#shift-btn'), shiftLbl = $('#shift-lbl');
+  const isNight = () => root.dataset.shift === 'night';
+  let nightT = 0, nightV = 0;
+  const syncShift = () => { const n = isNight(); nightT = n ? 1 : 0; shiftBtn.dataset.mode = n ? 'night' : 'day'; shiftLbl.textContent = n ? 'Day shift' : 'Night shift'; shiftBtn.setAttribute('aria-label', n ? 'Switch to day shift' : 'Switch to night shift'); };
+  shiftBtn.addEventListener('click', () => { const n = isNight() ? 'day' : 'night'; root.dataset.shift = n; try { localStorage.setItem('ss-shift', n); } catch (e) { } syncShift(); });
+  new MutationObserver(syncShift).observe(root, { attributes: true, attributeFilter: ['data-shift'] });
+  syncShift(); nightV = nightT;
+
+  /* ---------- sound: a soft machine hum made in the browser, off until asked ---------- */
+  let actx = null, humGain = null;
+  $('#sound-btn').addEventListener('click', async e => {
+    const b = e.currentTarget, on = b.getAttribute('aria-pressed') !== 'true';
+    b.setAttribute('aria-pressed', String(on));
+    try {
+      if (on) {
+        if (!actx) {
+          actx = new (window.AudioContext || window.webkitAudioContext)();
+          const len = actx.sampleRate * 2, buf = actx.createBuffer(1, len, actx.sampleRate), d = buf.getChannelData(0); let last = 0;
+          for (let i = 0; i < len; i++) { last = (last + .02 * (Math.random() * 2 - 1)) / 1.02; d[i] = last * 3.5; }
+          const src = actx.createBufferSource(); src.buffer = buf; src.loop = true;
+          const lp = actx.createBiquadFilter(); lp.type = 'lowpass'; lp.frequency.value = 380;
+          const osc = actx.createOscillator(); osc.frequency.value = 98; const og = actx.createGain(); og.gain.value = .1;
+          humGain = actx.createGain(); humGain.gain.value = 0;
+          src.connect(lp).connect(humGain); osc.connect(og).connect(humGain); humGain.connect(actx.destination); src.start(); osc.start();
+        }
+        await actx.resume(); humGain.gain.setTargetAtTime(.07, actx.currentTime, .4);
+      } else if (actx) humGain.gain.setTargetAtTime(0, actx.currentTime, .2);
+    } catch (err) { b.setAttribute('aria-pressed', 'false'); }
+  });
+
+  /* ---------- the break-even sliders drive the console and the line speed ---------- */
+  let needleT = 0, needleV = 0, leverT = 0, leverV = 0, speedT = .55, speedV = .55;
+  addEventListener('be:update', e => { const r = e.detail; needleT = clamp(r.pl / 5e5, -1, 1) * Math.PI / 2; leverT = lerp(-.65, .65, r.q / 2500); speedT = .2 + .7 * r.q / 2500; drawDisplay(r); });
+  const kgIn = $('#be-kg'); if (kgIn) kgIn.dispatchEvent(new Event('input'));
+
+  /* ---------- explode views: the parts arrive apart and click together when you first reach the bench ---------- */
+  let assembled = false, dragging = null, lastX = 0;
+  const exBtns = { c: $('#explode-btn'), j: $('#explode-jet') };
+  const setEx = (k, on) => { assembled = true; models[k].exT = on ? 1 : 0; if (exBtns[k]) exBtns[k].setAttribute('aria-pressed', String(on)); };
+  for (const k of ['c', 'j']) if (exBtns[k]) exBtns[k].addEventListener('click', () => setEx(k, exBtns[k].getAttribute('aria-pressed') !== 'true'));
+
+  /* ---------- pointer: hover labels, clicks and dragging ---------- */
+  const ray = new THREE.Raycaster(), ndc = new THREE.Vector2(), tip = $('#tip3d');
+  const pick = e => { const r = canvas.getBoundingClientRect(); ndc.set((e.clientX - r.left) / r.width * 2 - 1, -((e.clientY - r.top) / r.height) * 2 + 1); ray.setFromCamera(ndc, camera); const hit = ray.intersectObjects(clickables, false)[0]; return hit && hit.distance < 14 ? hit.object : null; };
+  const showTip = (text, x, y, ms) => { tip.textContent = text; tip.hidden = false; tip.style.transform = 'translate(' + Math.round(clamp(x, 8, innerWidth - 250)) + 'px,' + Math.round(Math.max(8, y)) + 'px)'; clearTimeout(tip._t); if (ms) tip._t = setTimeout(() => { tip.hidden = true; }, ms); };
+  let downX = 0, downY = 0, downType = 'mouse';
+  canvas.addEventListener('pointermove', e => {
+    if (dragging) { models[dragging].spin += (e.clientX - lastX) * .012; lastX = e.clientX; return; }
+    if (e.pointerType !== 'mouse') return;
+    const o = pick(e);
+    canvas.style.cursor = o ? (o.userData.drag ? 'grab' : o.userData.act ? 'pointer' : 'help') : '';
+    if (o) showTip(o.userData.label, e.clientX + 14, e.clientY + 14); else tip.hidden = true;
+  });
+  canvas.addEventListener('pointerleave', () => { if (!dragging) tip.hidden = true; });
+  canvas.addEventListener('pointerdown', e => {
+    downX = e.clientX; downY = e.clientY; downType = e.pointerType;
+    const o = pick(e);
+    if (o && o.userData.drag) { dragging = o.userData.spin || 'c'; lastX = e.clientX; canvas.setPointerCapture(e.pointerId); canvas.style.cursor = 'grabbing'; }
+  });
+  const endDrag = () => { if (dragging) { dragging = null; canvas.style.cursor = ''; } };
+  canvas.addEventListener('pointerup', endDrag); canvas.addEventListener('pointercancel', endDrag);
+  canvas.addEventListener('click', e => {
+    if (Math.hypot(e.clientX - downX, e.clientY - downY) > 8) return;
+    const o = pick(e); if (!o) return;
+    if (o.userData.act) { tip.hidden = true; o.userData.act(); }
+    else if (downType !== 'mouse') showTip(o.userData.label, e.clientX - 60, e.clientY - 52, 1800);
+  });
+
+  /* ---------- pulsing hotspots on the main things to tap ---------- */
+  const HS = [
+    { stop: 2, at: [cncX + .7, 2.05, cncZ + 1.2], label: 'Photos and clips', act: openDlg('cs-bmtf') },
+    { stop: 3, at: [cX, 1.78, az], label: 'Explode view', short: 'Explode', act: () => setEx('c', !models.c.exT) },
+    { stop: 3, at: [jX, 1.78, az], label: 'Explode view', short: 'Explode', act: () => setEx('j', !models.j.exT) },
+    { stop: 6, at: [rx, 3.95, -7.8], label: 'View the poster', act: openLB('poster', 0) },
+    { stop: 7, at: [59, 4.2, -7.8], label: 'Tap a photo', act: openLB('photos', 0) },
+    { stop: 8, at: [74.4, 1.3, -.35], label: 'Open my CV', act: openCV }
+  ];
+  const hsBox = $('#hotspots');
+  HS.forEach(h => { const b = document.createElement('button'); b.type = 'button'; b.className = 'hs'; b.tabIndex = -1; b.innerHTML = '<i aria-hidden="true"></i><span>' + h.label + '</span>'; b.addEventListener('click', h.act); hsBox.appendChild(b); h.el = b; h.v = V3(h.at); h.on = false; h.w = 0; h.fl = false; h.glass = secs[h.stop] && secs[h.stop].querySelector('.glass'); });
+  const hsText = () => { for (const h of HS) { h.el.querySelector('span').textContent = (small() && h.short) || h.label; h.w = 0; } };
+  hsText(); addEventListener('resize', hsText);
+  const hsRects = [];
+  const placeHS = (h, px, py) => {
+    if (!h.w) h.w = h.el.offsetWidth || 150;
+    let lim = innerWidth - 8;
+    if (h.glass) {
+      const r = h.glass.getBoundingClientRect();
+      if (py > r.top - 10 && py < r.bottom + 10) {
+        if (px > r.left - 10 && px < r.right + 10) return false;
+        if (r.left > px) lim = Math.min(lim, r.left - 10);
+      }
+    }
+    const fl = px + h.w - 12 > lim && px - h.w + 12 > 8;
+    if (fl !== h.fl) { h.fl = fl; h.el.classList.toggle('fl', fl); }
+    const x0 = fl ? px - h.w + 12 : px - 12;
+    /* if two labels of the same stop would overlap, the later one shows its dot alone */
+    const hit = hsRects.some(r => x0 < r[1] && x0 + h.w > r[0] && Math.abs(py - r[2]) < 34);
+    if (hit !== !!h.bare) { h.bare = hit; h.el.classList.toggle('bare', hit); }
+    hsRects.push(hit ? [px - 12, px + 12, py] : [x0, x0 + h.w, py]);
+    h.el.style.transform = 'translate(' + Math.round(hit ? px - 12 : x0) + 'px,' + Math.round(py - 22) + 'px)';
+    return true;
+  };
+
+  /* ---------- the intro: lights switch on down the line, then the staff badge appears ---------- */
+  let lightsOn = 0, introStart = -1, introDone = false;
+  const lampOnAt = lampPos.map((_, i) => .25 + i / NL * 1.5);
+  const finishIntro = () => { if (introDone) return; introDone = true; lightsOn = 1; root.classList.remove('booting'); };
+  setTimeout(finishIntro, 8000);
+
+  /* ---------- main loop ---------- */
+  const clock = new THREE.Clock(); let t = 0, frame = 0;
+  const dummy = new THREE.Object3D(), qcFlash = { t: 0, col: new THREE.Color() };
+  const GREEN = new THREE.Color(0x29e06a), ORANGE = new THREE.Color(0xff8a1f), DIMG = new THREE.Color(0x0f3d22);
+  const stats = window.__line = { frames: 0, slow: 0, dts: [] };
+  let beltPos = 0;
+  function update(dt) {
+    t += dt; frame++;
+    if (!introDone) {
+      if (introStart < 0) introStart = performance.now();
+      const it = (performance.now() - introStart) / 1000;
+      lightsOn = REDUCE ? 1 : clamp(it / 2.0, 0, 1);
+      if (REDUCE || it > 2.3) finishIntro();
+    }
+    nightV += (nightT - nightV) * damp(3, dt);
+    const n = nightV, L = lightsOn;
+    hemi.intensity = lerp(1.15, .07, n) * L;
+    sun.intensity = lerp(2.4, .1, n) * L;
+    work.intensity = lerp(0, 55, n) * L; work2.intensity = lerp(0, 18, n) * L;
+    scene.background.lerpColors(C_DAY, C_NIGHT, n).multiplyScalar(lerp(.15, 1, L));
+    scene.fog.color.copy(scene.background);
+    M.win.color.lerpColors(WIN_DAY, WIN_NIGHT, n).multiplyScalar(lerp(.2, 1, L));
+    M.sky.color.copy(M.win.color); M.outside.color.lerpColors(OUT_DAY, OUT_NIGHT, n).multiplyScalar(lerp(.2, 1, L));
+    renderer.toneMappingExposure = lerp(1, 1.2, n);
+    if (frame % 3 === 0 || !introDone) { const ei = lerp(1, .28, n) * lerp(.2, 1, L); for (const m of mats) m.envMapIntensity = ei; }
+    if (!introDone || frame % 20 === 0) {
+      const it = introStart < 0 ? 0 : (performance.now() - introStart) / 1000;
+      for (let i = 0; i < NL; i++) {
+        const dOn = it - lampOnAt[i];
+        const on = introDone || REDUCE ? 1 : dOn > 0 ? (dOn < .18 ? (Math.sin(dOn * 90) > 0 ? 1 : .15) : 1) : 0;
+        discs.setColorAt(i, lampCol.setRGB(1, .97, .9).multiplyScalar(on * lerp(.85, 1.6, n)));
+      }
+      discs.instanceColor.needsUpdate = true;
+    }
+    /* scroll -> camera */
+    const pT = scrollStop();
+    pS += (pT - pS) * damp(REDUCE ? 30 : 4.5, dt);
+    if (Math.abs(pT - pS) < .0005) pS = pT;
+    const i = Math.min(N - 2, Math.floor(pS)), f = ease(clamp(pS - i, 0, 1));
+    const ph = small(), TG = ph ? TGM : TGD;
+    if (refit()) viewSide = null;
+    (ph ? curveM : curveD).getPoint((i + f) / (N - 1), camPos);
+    camTgt.lerpVectors(TG[i], TG[i + 1], f);
+    mxS += (mx - mxS) * damp(3, dt); myS += (my - myS) * damp(3, dt);
+    if (!COARSE && !REDUCE) { tmp.subVectors(camTgt, camPos).normalize(); right.crossVectors(tmp, up).normalize(); camPos.addScaledVector(right, mxS * .14).addScaledVector(up, -myS * .07); }
+    camera.position.copy(camPos); camera.lookAt(camTgt);
+    const shift = lerp(panelShift(i), panelShift(i + 1), f);
+    if (viewSide === null || Math.abs(shift - viewSide) > .5) { viewSide = shift; applyView(shift); }
+    uiTick(pS);
+    if (pS > 4.5) loadPhotos();
+    sun.position.set(camTgt.x - 5, 13, camTgt.z + 7); sun.target.position.copy(camTgt); sun.target.updateMatrixWorld();
+    work.position.set(camTgt.x, 4.6, camTgt.z + 2.6); work2.position.set(camTgt.x + 3, 3.5, camTgt.z + 4);
+    const near = k => Math.abs(pS - k) < 1.6;
+    /* conveyor */
+    speedV += (speedT - speedV) * damp(2, dt);
+    beltPos += speedV * dt; beltTex.offset.x = -beltPos;
+    let colorDirty = false;
+    for (let k = 0; k < NI; k++) {
+      const x = CV.x0 + ((k * SP + beltPos) % LEN);
+      const inside = x > PACK_X - .8 && x < PACK_X + .8, isHub = x < PACK_X;
+      dummy.position.set(x, CV.y + .016, CV.z); dummy.rotation.set(0, k, 0); dummy.scale.setScalar(isHub && !inside ? 1 : 0); dummy.updateMatrix(); hubs.setMatrixAt(k, dummy.matrix);
+      dummy.position.y = CV.y + .186; dummy.rotation.set(0, 0, 0); dummy.scale.setScalar(!isHub && !inside ? 1 : 0); dummy.updateMatrix(); cartons.setMatrixAt(k, dummy.matrix);
+      const prev = itemPrev[k];
+      if (prev >= 0 && prev < QC_X && x >= QC_X) { const bad = k % 10 === 3; hubs.setColorAt(k, bad ? FLAG : WHITE); colorDirty = true; qcFlash.t = .45; qcFlash.col.copy(bad ? ORANGE : GREEN); }
+      if (prev > x) { hubs.setColorAt(k, WHITE); colorDirty = true; }
+      itemPrev[k] = x;
+    }
+    hubs.instanceMatrix.needsUpdate = true; cartons.instanceMatrix.needsUpdate = true; if (colorDirty) hubs.instanceColor.needsUpdate = true;
+    /* quality check */
+    qcFlash.t = Math.max(0, qcFlash.t - dt);
+    beacon.material.color.copy(qcFlash.t > 0 ? qcFlash.col : DIMG);
+    scan.position.y = CV.y + .08 + (Math.sin(t * 3) * .5 + .5) * .8;
+    curtainMat.opacity = .07 + (qcFlash.t > 0 ? .1 : 0);
+    /* CNC */
+    if (near(2) || !introDone) {
+      cradle.rotation.x = Math.sin(t * .55) * .38; table.rotation.y += dt * .9;
+      head.position.x = cx + Math.sin(t * 1.25) * .1; head.position.y = 2.02 + Math.sin(t * 2.1) * .025; tool.rotation.y += dt * 30;
+      tool.getWorldPosition(tmp); tmp.y -= .08;
+      for (let k = 0; k < NP; k++) {
+        coolAge[k] += dt;
+        if (coolAge[k] > 1.1) { coolAge[k] = 0; coolPos[k * 3] = tmp.x; coolPos[k * 3 + 1] = tmp.y; coolPos[k * 3 + 2] = tmp.z; coolVel[k * 3] = (rand() - .5) * .7; coolVel[k * 3 + 1] = rand() * .5; coolVel[k * 3 + 2] = (rand() - .5) * .7; }
+        coolVel[k * 3 + 1] -= 3.2 * dt;
+        coolPos[k * 3] += coolVel[k * 3] * dt; coolPos[k * 3 + 1] = Math.max(1.32, coolPos[k * 3 + 1] + coolVel[k * 3 + 1] * dt); coolPos[k * 3 + 2] += coolVel[k * 3 + 2] * dt;
+      }
+      coolGeo.attributes.position.needsUpdate = true;
+    }
+    towerMats[2].color.setHex(Math.sin(t * 2) > -.6 ? 0x29e06a : 0x0f3d22);
+    /* CAD bay */
+    if (!assembled && introDone && Math.abs(pS - 3) < .35) { assembled = true; models.c.exT = 0; models.j.exT = 0; }
+    for (const k of ['c', 'j']) {
+      const st = models[k];
+      if (assembled && st.exT === 1 && Math.abs(pS - 3) > 1.5) setEx(k, false);
+      st.exV += (st.exT - st.exV) * (REDUCE ? 1 : damp(3, dt));
+      for (const p of st.parts) p.o.position.copy(p.home).addScaledVector(p.ex, st.exV);
+      if (k === 'c') clampG.position.y = .016 + st.exV * .026;
+      if (dragging !== k && !REDUCE && near(3)) st.spin += dt * (k === 'c' ? .25 : .18);
+      st.tt.rotation.y += (st.spin - st.tt.rotation.y) * damp(8, dt);
+    }
+    /* packing */
+    sealer.position.y = 1.62 - Math.max(0, Math.sin(t * 3.2)) * .2;
+    needleV += (needleT - needleV) * damp(4, dt); needle.rotation.y = -needleV;
+    leverV += (leverT - leverV) * damp(4, dt); lrod.rotation.x = leverV;
+    ledMat.color.setHex(Math.sin(t * 4) > 0 ? 0x29e06a : 0x0a3d1d);
+    /* the hotspots follow their 3D points */
+    hsRects.length = 0;
+    for (const h of HS) {
+      const show = introDone && Math.abs(pS - h.stop) < .12;
+      if (show) { tmp.copy(h.v).project(camera); if (tmp.z < 1 && Math.abs(tmp.x) < 1 && Math.abs(tmp.y) < 1 && placeHS(h, (tmp.x * .5 + .5) * innerWidth, (-tmp.y * .5 + .5) * innerHeight)) { h.on = true; continue; } }
+      if (h.on) { h.el.style.transform = 'translate(-9999px,0)'; h.on = false; }
+    }
+  }
+
+  /* read-only hooks for automated checks */
+  stats.state = () => ({ pS, needleT, exC: models.c.exT, exVC: models.c.exV, exJ: models.j.exT, exVJ: models.j.exV, loadedC: models.c.loaded, loadedJ: models.j.loaded, spinC: models.c.spin, spinJ: models.j.spin, assembled, nightT, introDone, speedT });
+  stats.project = (x, y, z) => { tmp.set(x, y, z).project(camera); return [(tmp.x * .5 + .5) * innerWidth, (-tmp.y * .5 + .5) * innerHeight, tmp.z]; };
+
+  step('Switching on the lights…', .95);
+  const v3el = $('#v3d');
+  const loop = () => {
+    if (v3el && v3el.open) { clock.getDelta(); return; }
+    const dt = Math.min(clock.getDelta(), .1);
+    stats.frames++; if (stats.dts.length < 600) stats.dts.push(dt);
+    update(dt);
+    renderer.render(scene, camera);
+  };
+  booted = true;
+  renderer.setAnimationLoop(loop);
+  loader.classList.add('gone');
+  stats.renderer = renderer; stats.ready = true;
+  loadModels();
+  document.addEventListener('visibilitychange', () => { if (document.hidden) renderer.setAnimationLoop(null); else { clock.getDelta(); renderer.setAnimationLoop(loop); } });
+}
+main().catch(err => { console.error(err); fail('The 3D tour could not start on this device. You can still read everything below, or open the simple version.'); });
+
+</script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+</body>
+</html>

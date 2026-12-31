@@ -167,7 +167,7 @@ html.booting .badge{opacity:0;transform:translateY(16px) scale(.98)}
 .badge h1{font-size:clamp(23px,2.3vw,27px);margin:0 0 4px}.b-role{font-weight:600;margin:0;line-height:1.35}.b-uni{color:var(--mut);font-size:13.5px;margin:3px 0 0;line-height:1.35}
 .b-facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 14px;margin:12px 18px;padding:12px 0;border-block:1px dashed var(--line)}
 .b-facts div:last-child{grid-column:1/-1}.b-facts dt{font-size:12.5px;color:var(--mut)}.b-facts dd{margin:0;font-weight:700}
-.b-intro{margin:0 18px 14px}.b-cta{display:flex;flex-wrap:wrap;gap:10px;padding:0 18px 16px}
+.b-intro{margin:0 18px 14px}.about-b p{max-width:64ch}.about-b .lead{font-weight:600}.b-cta{display:flex;flex-wrap:wrap;gap:10px;padding:0 18px 16px}
 .b-code{height:30px;margin:0 18px 16px;opacity:.7;background:repeating-linear-gradient(90deg,var(--ink) 0 2px,transparent 2px 4px,var(--ink) 4px 5px,transparent 5px 8px,var(--ink) 8px 11px,transparent 11px 13px,var(--ink) 13px 14px,transparent 14px 17px)}
 .tl{list-style:none;padding:0;margin:0;display:grid;gap:10px}
 .tl li{display:grid;grid-template-columns:5.2em minmax(0,1fr);gap:10px;align-items:baseline}
@@ -191,9 +191,8 @@ html.booting .badge{opacity:0;transform:translateY(16px) scale(.98)}
 <div class="b-top"><span>Line 01 · staff ID</span><span class="b-hole" aria-hidden="true"></span></div>
 <div class="b-main"><img class="b-photo" src="assets/img/portrait-square.jpg" width="600" height="600" alt="Portrait of Syed Sabah Bin Mannan"><div><h1>Syed Sabah Bin Mannan</h1><p class="b-role">Final-year Industrial &amp; Production Engineering student</p><p class="b-uni">Ahsanullah University of Science and Technology (AUST), Dhaka</p></div></div>
 <dl class="b-facts"><div><dt>CGPA</dt><dd>3.45 / 4.00</dd></div><div><dt>Graduating</dt><dd>2027</dd></div><div><dt>Looking for</dt><dd>Entry-level production and supply chain roles</dd></div></dl>
-<!-- Intro: replace this paragraph with Syed's own words when he sends them. -->
-<p class="b-intro">Welcome to my production line. Scroll to walk through my work, one station at a time.</p>
-<div class="b-cta"><a class="btn acc" href="assets/Syed_Sabah_Bin_Mannan_CV.pdf" target="_blank" rel="noopener">Download CV</a><a class="btn line" href="simple.html">Simple version</a></div>
+<p class="b-intro">Hi, I'm Sabah. I like problems I can put numbers on, I'm at my best in front of a room, and my camera comes on every trip.</p>
+<div class="b-cta"><button class="btn line" type="button" data-open="about">About me</button><a class="btn acc" href="assets/Syed_Sabah_Bin_Mannan_CV.pdf" target="_blank" rel="noopener">Download CV</a><a class="btn line" href="simple.html">Simple version</a></div>
 <div class="b-code" aria-hidden="true"></div>
 </div>
 </section>
@@ -573,6 +572,17 @@ dialog.v3::backdrop{background:rgba(3,8,26,.72)}
 </dialog>
 
 <style>dialog.cs,dialog.cs .cs-h{background:var(--dlg)}dialog.cs .ramp .ref span{background:var(--dlg)}</style>
+
+<dialog class="cs" id="about" aria-labelledby="about-t">
+<div class="cs-h"><h2 id="about-t">About me</h2><button class="x" type="button" data-close aria-label="Close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
+<div class="cs-b about-b">
+<p class="lead">I'm Sabah, a final-year IPE student at AUST, and I like problems I can put numbers on.</p>
+<p>So far, I've made business plans, worked on several team projects and started my final-year thesis, where we're working through years of hourly grid data using ML.</p>
+<p>My industrial attachment at Bangladesh Machine Tools Factory in Gazipur was my first time on a real shop floor. I learned five-axis CNC milling in Mastercam for airport trolley wheel hubs, and trained in turning, milling, casting, forging and galvanising. Experiencing real-time production of gears and electric poles showed me how much a factory floor depends on good planning. I also put together a shop-floor hazard report with ideas to make the workshop safer. I haven't run a production line myself yet, and that's exactly what I want to learn next, in a production or supply chain planning role.</p>
+<p>Speaking in front of people has never made me nervous; it's honestly the part I enjoy most. I presented our team's smart-farming poster on my own at IPE Carnivesta, and about six years of tutoring students from Class 6 to A Levels have made explaining things feel natural.</p>
+<p>Away from my desk, I'm usually planning the next trip. I was a photographer in my school's photography club, and my camera still comes everywhere with me: the Himalayas in Nepal, the Sundarbans, the beaches of Cox's Bazar and Kuakata, the rivers of Barishal. A few of my favourite shots are on the photo wall near the end of the line.</p>
+</div>
+</dialog>
 
 <dialog class="cs" id="cs-bmtf" aria-labelledby="cs-bmtf-t">
 <div class="cs-h"><h2 id="cs-bmtf-t">BMTF: photos and clips</h2><button class="x" type="button" data-close aria-label="Close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
